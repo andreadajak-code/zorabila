@@ -33,20 +33,20 @@ const TestimonialsSection = () => {
   return (
     <section className="grid grid-cols-1 md:grid-cols-2">
       {/* Left: Testimonials */}
-      <div className="bg-secondary py-20 px-8 md:px-16 flex flex-col justify-center min-h-[500px]">
+      <div className="bg-secondary py-14 sm:py-20 px-6 sm:px-8 md:px-16 flex flex-col justify-center min-h-[400px] sm:min-h-[500px]">
         <div className="max-w-lg mx-auto text-center">
-          <div className="text-gold text-5xl font-cursive mb-6">"</div>
-          <h4 className="text-xl md:text-2xl font-light text-foreground mb-6" key={`t-title-${current}`}>
+          <div className="text-gold text-4xl sm:text-5xl font-cursive mb-4 sm:mb-6">"</div>
+          <h4 className="text-lg sm:text-xl md:text-2xl font-light text-foreground mb-4 sm:mb-6" key={`t-title-${current}`}>
             {t.title}
           </h4>
-          <p className="text-foreground/60 font-light leading-relaxed mb-8 text-sm" key={`t-text-${current}`}>
+          <p className="text-foreground/60 font-light leading-relaxed mb-6 sm:mb-8 text-xs sm:text-sm" key={`t-text-${current}`}>
             {t.text}
           </p>
-          <p className="text-gold text-sm tracking-wider" key={`t-author-${current}`}>
+          <p className="text-gold text-xs sm:text-sm tracking-wider" key={`t-author-${current}`}>
             {t.author}
           </p>
           {/* Dots */}
-          <div className="flex gap-3 justify-center mt-8">
+          <div className="flex gap-3 justify-center mt-6 sm:mt-8">
             {testimonials.map((_, i) => (
               <button
                 key={i}
@@ -61,7 +61,7 @@ const TestimonialsSection = () => {
       </div>
       {/* Right: Image */}
       <div
-        className="min-h-[500px] bg-cover bg-center"
+        className="min-h-[300px] sm:min-h-[400px] md:min-h-[500px] bg-cover bg-center"
         style={{ backgroundImage: "url(/images/testimonial-bg.jpg)" }}
       />
     </section>
