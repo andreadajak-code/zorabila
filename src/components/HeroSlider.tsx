@@ -34,7 +34,7 @@ const HeroSlider = () => {
   const slide = slides[current];
 
   return (
-    <section id="hero" className="relative h-screen w-full overflow-hidden">
+    <section id="hero" className="relative h-[100svh] w-full overflow-hidden">
       {/* Background */}
       <div
         className="absolute inset-0 bg-cover bg-center transition-all duration-1000"
@@ -44,8 +44,8 @@ const HeroSlider = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-6">
-        <p className="font-cursive text-gold text-lg md:text-xl mb-6 animate-fade-in" key={`sub-${current}`}>
+      <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4 sm:px-6">
+        <p className="font-cursive text-gold text-base sm:text-lg md:text-xl mb-4 sm:mb-6 animate-fade-in" key={`sub-${current}`}>
           {slide.subtitle}
         </p>
 
@@ -53,7 +53,7 @@ const HeroSlider = () => {
           <img
             src="/images/watermark-white.png"
             alt="Zora Bila"
-            className="w-60 md:w-72 animate-fade-in-slow"
+            className="w-44 sm:w-60 md:w-72 animate-fade-in-slow"
           />
         )}
 
@@ -62,8 +62,7 @@ const HeroSlider = () => {
             {slide.title.map((line, i) => (
               <h2
                 key={i}
-                className="text-gold text-5xl md:text-7xl lg:text-8xl uppercase tracking-widest-xl font-light"
-                style={{ fontFamily: "'Josefin Sans', sans-serif", letterSpacing: "0.15em" }}
+                className="text-gold text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase tracking-widest-xl font-light font-display"
               >
                 {line}
               </h2>
@@ -72,7 +71,7 @@ const HeroSlider = () => {
         )}
 
         {slide.description && (
-          <p className="mt-8 max-w-xl text-foreground/80 font-light text-base md:text-lg leading-relaxed animate-fade-in" key={`desc-${current}`}>
+          <p className="mt-6 sm:mt-8 max-w-md sm:max-w-xl text-foreground/80 font-light text-sm sm:text-base md:text-lg leading-relaxed animate-fade-in px-4" key={`desc-${current}`}>
             {slide.description}
           </p>
         )}
@@ -81,19 +80,19 @@ const HeroSlider = () => {
       {/* Arrows */}
       <button
         onClick={() => setCurrent((c) => (c - 1 + slides.length) % slides.length)}
-        className="absolute left-6 top-1/2 -translate-y-1/2 z-10 text-foreground/50 hover:text-foreground transition-colors"
+        className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 text-foreground/50 hover:text-foreground transition-colors"
       >
-        <ChevronLeft size={32} />
+        <ChevronLeft className="w-6 h-6 sm:w-8 sm:h-8" />
       </button>
       <button
         onClick={() => setCurrent((c) => (c + 1) % slides.length)}
-        className="absolute right-6 top-1/2 -translate-y-1/2 z-10 text-foreground/50 hover:text-foreground transition-colors"
+        className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 text-foreground/50 hover:text-foreground transition-colors"
       >
-        <ChevronRight size={32} />
+        <ChevronRight className="w-6 h-6 sm:w-8 sm:h-8" />
       </button>
 
       {/* Dots */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex gap-6">
+      <div className="absolute bottom-8 sm:bottom-10 left-1/2 -translate-x-1/2 z-10 flex gap-6">
         {slides.map((_, i) => (
           <button
             key={i}

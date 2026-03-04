@@ -1,11 +1,11 @@
 const BadgesSection = () => {
   return (
-    <section id="contact" className="bg-background py-16">
-      <div className="max-w-4xl mx-auto px-6 flex flex-col md:flex-row items-center justify-center gap-12">
+    <section id="contact" className="bg-background py-12 sm:py-16">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-12">
         <img
           src="/images/badge-sluurpy.png"
           alt="Sluurpy badge"
-          className="w-24 h-24 object-contain"
+          className="w-20 h-20 sm:w-24 sm:h-24 object-contain"
           loading="lazy"
         />
         <div className="text-center">
@@ -15,17 +15,17 @@ const BadgesSection = () => {
           <p className="text-foreground/40 text-xs">2023</p>
         </div>
       </div>
-      <div className="max-w-4xl mx-auto px-6 mt-12 flex flex-col md:flex-row items-center justify-center gap-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 mt-8 sm:mt-12 flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-12">
         <img
           src="/images/hamag.png"
           alt="HAMAG"
-          className="h-16 object-contain"
+          className="h-12 sm:h-16 object-contain"
           loading="lazy"
         />
         <img
           src="/images/eu-transparent.png"
           alt="EU"
-          className="h-16 object-contain"
+          className="h-12 sm:h-16 object-contain"
           loading="lazy"
         />
       </div>
