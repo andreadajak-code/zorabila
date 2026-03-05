@@ -55,6 +55,115 @@ const mainCourse: MenuItem[] = [
   { name: "JANJEĆI TART", nameEng: "LAMB TART", price: "31,00 €", descCro: "sporo pečena janjetina, krema od krumpira, jus, tartuf", descEng: "slow-roasted lamb, potato cream, jus, truffle" },
 ];
 
+interface WineItem {
+  name: string;
+  region: string;
+  glass?: string;
+  bottle: string;
+}
+
+const sparklingWines: WineItem[] = [
+  { name: "PJENUŠAC BREGH", region: "Bregovita hrvatska/Zagorje - PETRAČ - brut", glass: "8 €", bottle: "49 €" },
+  { name: "ŠEMBER ROSE", region: "Kontinentalna Hrvatska - ŠEMBER - brut", bottle: "65 €" },
+  { name: "TOMAC DIPLOMAT", region: "Kontinentalna Hrvatska - TOMAC - brut", bottle: "69 €" },
+  { name: "PIENA", region: "Plešivica - DOBRA BERBA - brut", glass: "7 €", bottle: "39 €" },
+  { name: "BOUCHE CUVEE RESERVEE BRUT", region: "France/Champagne - BOUCHÉ PÈRE ET FILS - brut", glass: "11 €", bottle: "69 €" },
+  { name: "MOËT & CHANDON BRUT", region: "Francuska - MOËT & CHANDON - brut", bottle: "140 €" },
+  { name: "VEUVE CLICQUOT", region: "Francuska - VEUVE CLICQUOT - brut", bottle: "170 €" },
+];
+
+const whiteWines: WineItem[] = [
+  { name: "GRAŠEVINA PETRAČ", region: "Bregovita hrvatska/Zagorje - PETRAČ - suho/dry", glass: "7 €", bottle: "37 €" },
+  { name: "ZLATARICA PILAČ", region: "Vrgorac/Dalmacija - PILAČ - suho/dry", bottle: "44 €" },
+  { name: "POŠIP SV. IVAN", region: "Čara, Korčula / Dalmacija - ŠAIN MARELIĆ - suho/dry", bottle: "49 €" },
+  { name: "POŠIP RIZMAN organic", region: "Komarna / Dalmacija - RIZMAN - suho/dry", glass: "9 €", bottle: "56 €" },
+  { name: "POMALO MARKUS", region: "Dalmacija - MARKUS - suho/dry", bottle: "65 €" },
+  { name: "GRK", region: "Korčula / Dalmacija - MUŠIĆ - suho/dry", bottle: "56 €" },
+  { name: "MALVAZIJA DEKLIĆ", region: "Vižinada, Istra - DEKLIĆ - suho/dry", glass: "8 €", bottle: "49 €" },
+  { name: "MALVAZIJA MONI EMVASIS 2018", region: "Istra / Bale - MENEGHETTI - suho/dry", bottle: "95 €" },
+  { name: "INVICTUS (Chardonnay, Pinot Sivi, Rajski rizling, Sauvignon)", region: "Plešivica/Kontinentalna Hrvatska - R&J BOUTIQUE WINERY - suho/dry", bottle: "55 €" },
+  { name: "SAUVIGNON BLANC LITTERARII", region: "Nespeš/Kontinentalna Hrvatska - LITTERARII - suho/dry", glass: "8 €", bottle: "41 €" },
+  { name: "CHARDONNAY LITTERARII", region: "Nespeš/Kontinentalna Hrvatska - LITTERARII - suho/dry", glass: "8 €", bottle: "41 €" },
+  { name: "CHARDONNAY PETRAČ", region: "Bregovita Hrvatska/Zagorje - PETRAČ - suho/dry", bottle: "45 €" },
+  { name: "CHARDONNAY EMERITUS LITTERARII", region: "Nespeš/Kontinentalna Hrvatska - LITTERARII - suho/dry", bottle: "52 €" },
+  { name: "CHABLIS ALBERT BICHOT", region: "Francuska - ALBERT BICHOT - suho/dry", bottle: "75 €" },
+];
+
+const roseWines: WineItem[] = [
+  { name: "ROSE DK", region: "Kozol/Međimurje - DVANAJŠČAK - suho/dry", bottle: "39 €" },
+  { name: "RUSULA ROSE organic", region: "Komarna / Dalmacija - RIZMAN - suho/dry", glass: "8 €", bottle: "44 €" },
+  { name: "ROSE MARKUS", region: "Dalmacija - MARKUS - suho/dry", bottle: "60 €" },
+];
+
+const redWines: WineItem[] = [
+  { name: "KARIZMA PETRAČ (Cabernet Sauvignon, Merlot)", region: "Bregovita hrvatska/Zagorje - PETRAČ - suho/dry", glass: "7 €", bottle: "44 €" },
+  { name: "UNION RAKITIĆ", region: "Ribera del Duero, Španjolska - RAKITIĆ - suho/dry", glass: "11 €", bottle: "69 €" },
+  { name: "KORLAT CABERNET SAUVIGNON", region: "Benkovac/Dalmacija - KORLAT - suho/dry", bottle: "53 €" },
+  { name: "ZINFANDEL TESTAMENT organic", region: "Šibenik, Dalmacija - TESTAMENT - suho/dry", bottle: "130 €" },
+  { name: "TRIBIDRAG organic", region: "Komarna / Dalmacija - RIZMAN - suho/dry", bottle: "69 €" },
+  { name: "PLAVAC MALI TESTAMENT organic", region: "Šibenik/Dalmacija - TESTAMENT - suho/dry", bottle: "75 €" },
+  { name: "SAGUL SELEKCIJA (Plavac Mali)", region: "Pelješac, Dalmacija - VIOLIĆ - suho/dry", bottle: "58 €" },
+  { name: "PINOT CRNI LITTERARII", region: "Nespeš/Kontinentalna Hrvatska - LITTERARII - suho/dry", bottle: "52 €" },
+  { name: "SYRAH RIZMAN organic", region: "Komarna / Dalmacija - RIZMAN - suho/dry", bottle: "70 €" },
+  { name: "MENEGHETTI RED", region: "Bale/Istra - MENEGHETTI - suho/dry", bottle: "195 €" },
+  { name: "ENIGMA PETRAČ", region: "Bregovita hrvatska/Zagorje - PETRAČ - suho/dry", bottle: "80 €" },
+  { name: "999 PETRAČ LIMITED EDITION (Merlot)", region: "Bregovita hrvatska/Zagorje - PETRAČ - suho/dry", bottle: "149 €" },
+  { name: "AMARONE LE ORIGIN", region: "Italija - FRATELLI BOLLA - suho/dry", bottle: "140 €" },
+];
+
+interface DessertWineItem {
+  name: string;
+  region: string;
+  glass?: string;
+  bottle?: string;
+  halfBottle?: string;
+}
+
+const dessertWines: DessertWineItem[] = [
+  { name: "DEGARRA BOMARY", region: "Zadar, Dalmacija - DEGARRA - slatko/sweet", glass: "9 €", bottle: "57 €" },
+  { name: "MUŠKAT VALENTA", region: "Istra - VALENTA - suho/dry", halfBottle: "52 €" },
+];
+
+const WineTable = ({ title, titleCro, wines }: { title: string; titleCro: string; wines: WineItem[] }) => (
+  <div className="mb-16">
+    <div className="text-center mb-10">
+      <p className="text-gold font-cursive text-lg mb-2">wine list</p>
+      <div className="flex items-center justify-center gap-4">
+        <DecorSvg />
+        <h3 className="text-lg md:text-2xl uppercase tracking-widest-xl font-light text-foreground">
+          {titleCro} // {title}
+        </h3>
+        <DecorSvg />
+      </div>
+    </div>
+    <div className="overflow-x-auto">
+      <table className="w-full text-left">
+        <thead>
+          <tr className="border-b border-gold/30">
+            <th className="pb-3 text-[10px] sm:text-xs uppercase tracking-widest text-foreground/50 font-light">Wine</th>
+            <th className="pb-3 text-[10px] sm:text-xs uppercase tracking-widest text-foreground/50 font-light hidden sm:table-cell">Region / Producer</th>
+            <th className="pb-3 text-[10px] sm:text-xs uppercase tracking-widest text-foreground/50 font-light text-right">0.10l</th>
+            <th className="pb-3 text-[10px] sm:text-xs uppercase tracking-widest text-foreground/50 font-light text-right">0.75l</th>
+          </tr>
+        </thead>
+        <tbody>
+          {wines.map((wine, i) => (
+            <tr key={i} className="border-b border-border/20">
+              <td className="py-4 pr-4">
+                <p className="text-xs sm:text-sm uppercase tracking-wider font-medium text-foreground">{wine.name}</p>
+                <p className="text-[10px] sm:text-xs text-foreground/40 font-light mt-1 sm:hidden">{wine.region}</p>
+              </td>
+              <td className="py-4 pr-4 text-foreground/50 font-light text-xs hidden sm:table-cell">{wine.region}</td>
+              <td className="py-4 text-right text-gold font-light text-sm whitespace-nowrap">{wine.glass || "—"}</td>
+              <td className="py-4 text-right text-gold font-light text-sm whitespace-nowrap">{wine.bottle}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+);
+
 const MenuSection = ({ title, items }: { title: string; items: MenuItem[] }) => (
   <div className="mb-16">
     <div className="text-center mb-10">
@@ -211,6 +320,54 @@ const MenuPage = () => {
           <p className="text-foreground/60 font-light text-sm leading-relaxed mt-1">
             Be sure to ask your hosts about the sweet treats they have available.
           </p>
+        </div>
+      </section>
+
+      {/* Wine & Champagne List */}
+      <section className="bg-secondary/30 py-16 sm:py-24">
+        <div className="max-w-4xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <p className="text-gold font-cursive text-2xl mb-4">wine & champagne</p>
+            <div className="flex items-center justify-center gap-4">
+              <DecorSvg />
+              <h2 className="text-xl md:text-3xl uppercase tracking-widest-xl font-light text-foreground">
+                Vinska Karta // Wine List
+              </h2>
+              <DecorSvg />
+            </div>
+          </div>
+
+          <WineTable titleCro="Pjenušci & Šampanjci" title="Sparkling Wines and Champagnes" wines={sparklingWines} />
+          <WineTable titleCro="Bijela Vina" title="White Wines" wines={whiteWines} />
+          <WineTable titleCro="Rosé Vina" title="Rosé Wines" wines={roseWines} />
+          <WineTable titleCro="Crvena Vina" title="Red Wines" wines={redWines} />
+
+          {/* Dessert Wines */}
+          <div className="mb-16">
+            <div className="text-center mb-10">
+              <p className="text-gold font-cursive text-lg mb-2">wine list</p>
+              <div className="flex items-center justify-center gap-4">
+                <DecorSvg />
+                <h3 className="text-lg md:text-2xl uppercase tracking-widest-xl font-light text-foreground">
+                  Desertna Vina // Dessert Wines
+                </h3>
+                <DecorSvg />
+              </div>
+            </div>
+            <div className="space-y-6">
+              {dessertWines.map((wine, i) => (
+                <div key={i} className="border-b border-border/20 pb-4">
+                  <p className="text-xs sm:text-sm uppercase tracking-wider font-medium text-foreground">{wine.name}</p>
+                  <p className="text-[10px] sm:text-xs text-foreground/40 font-light mt-1">{wine.region}</p>
+                  <div className="flex gap-6 mt-2">
+                    {wine.glass && <span className="text-gold font-light text-sm">0.10l: {wine.glass}</span>}
+                    {wine.bottle && <span className="text-gold font-light text-sm">0.75l: {wine.bottle}</span>}
+                    {wine.halfBottle && <span className="text-gold font-light text-sm">0.50l: {wine.halfBottle}</span>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
