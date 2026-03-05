@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import DecorSvg from "./DecorSvg";
 
 const AboutSection = () => {
@@ -13,12 +14,12 @@ const AboutSection = () => {
           </h2>
           <DecorSvg className="w-8 sm:w-auto" />
         </div>
-        <a
-          href="#"
+        <Link
+          to="/reservations"
           className="inline-block border border-gold text-gold uppercase tracking-widest-xl text-xs px-8 sm:px-10 py-3 sm:py-4 hover:bg-gold hover:text-primary-foreground transition-all font-light"
         >
           Book
-        </a>
+        </Link>
       </div>
 
       {/* About Us */}
