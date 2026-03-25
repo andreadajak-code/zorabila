@@ -3,22 +3,50 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import ThemeToggle from "@/components/ThemeToggle";
 import Footer from "@/components/Footer";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 const ReservationsPage = () => {
   const [step, setStep] = useState(1);
   const [date, setDate] = useState("");
   const [partySize, setPartySize] = useState("2");
+  const [selectedTime, setSelectedTime] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async () => {
+    if (!name || !email || !date || !selectedTime) {
+      toast.error("Please fill in all required fields.");
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const { error } = await supabase.from("reservations").insert({
+        name,
+        email,
+        phone: phone || null,
+        guests: parseInt(partySize),
+        date,
+        time: selectedTime,
+        status: "pending",
+      });
+      if (error) throw error;
+      setSubmitted(true);
+    } catch {
+      toast.error("Failed to submit reservation. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
       <ThemeToggle />
 
-      {/* Breadcrumb header */}
       <div className="pt-[70px]" />
       <div className="flex items-center justify-between max-w-6xl mx-auto px-6 py-8 sm:py-12">
         <h1 className="text-xl sm:text-2xl uppercase tracking-widest-xl font-light text-foreground">
@@ -31,7 +59,6 @@ const ReservationsPage = () => {
         </div>
       </div>
 
-      {/* Note */}
       <div className="max-w-2xl mx-auto px-6 text-center mb-8">
         <p className="text-foreground/70 font-light text-sm">
           For parties over 8 people, please contact us via the{" "}
@@ -39,7 +66,6 @@ const ReservationsPage = () => {
         </p>
       </div>
 
-      {/* Booking Form */}
       <div className="max-w-xl mx-auto px-6 pb-16 sm:pb-24">
         {!submitted ? (
           <div className="border border-border/40 bg-card p-8 sm:p-10">
@@ -73,7 +99,7 @@ const ReservationsPage = () => {
                     </select>
                   </div>
                   <button
-                    onClick={() => setStep(2)}
+                    onClick={() => date ? setStep(2) : toast.error("Please select a date.")}
                     className="text-gold text-sm uppercase tracking-widest-xl font-light hover:underline"
                   >
                     Next →
@@ -92,7 +118,12 @@ const ReservationsPage = () => {
                     (time) => (
                       <button
                         key={time}
-                        className="border border-border/50 text-foreground/70 text-sm font-light py-3 hover:border-gold hover:text-gold transition-colors"
+                        onClick={() => setSelectedTime(time)}
+                        className={`border text-sm font-light py-3 transition-colors ${
+                          selectedTime === time
+                            ? "border-gold text-gold bg-gold/10"
+                            : "border-border/50 text-foreground/70 hover:border-gold hover:text-gold"
+                        }`}
                       >
                         {time}
                       </button>
@@ -107,7 +138,7 @@ const ReservationsPage = () => {
                     ← Back
                   </button>
                   <button
-                    onClick={() => setStep(3)}
+                    onClick={() => selectedTime ? setStep(3) : toast.error("Please select a time.")}
                     className="text-gold text-sm uppercase tracking-widest-xl font-light hover:underline"
                   >
                     Next →
@@ -160,10 +191,11 @@ const ReservationsPage = () => {
                       ← Back
                     </button>
                     <button
-                      onClick={() => setSubmitted(true)}
-                      className="border border-gold text-gold uppercase tracking-widest-xl text-xs px-8 py-3 hover:bg-gold hover:text-primary-foreground transition-all font-light"
+                      onClick={handleSubmit}
+                      disabled={submitting}
+                      className="border border-gold text-gold uppercase tracking-widest-xl text-xs px-8 py-3 hover:bg-gold hover:text-primary-foreground transition-all font-light disabled:opacity-50"
                     >
-                      Confirm Booking
+                      {submitting ? "Submitting..." : "Confirm Booking"}
                     </button>
                   </div>
                 </div>
