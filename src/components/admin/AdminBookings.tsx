@@ -1,73 +1,41 @@
 import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 import { Calendar, Clock, Mail, Phone, CheckSquare, X, MessageSquare, Users } from "lucide-react";
+import type { Database } from "@/integrations/supabase/types";
 
-type BookingStatus = "pending" | "confirmed" | "cancelled";
-type FilterStatus = "all" | BookingStatus;
+type ReservationStatus = Database["public"]["Enums"]["reservation_status"];
+type FilterStatus = "all" | ReservationStatus;
 
-interface Booking {
-  id: string;
-  name: string;
-  guests: number;
-  date: string;
-  time: string;
-  email: string;
-  phone: string;
-  status: BookingStatus;
-  notes?: string;
-}
-
-const MOCK_BOOKINGS: Booking[] = [
-  {
-    id: "1",
-    name: "Nancy Gordon",
-    guests: 5,
-    date: "May 13, 2026",
-    time: "8:00 pm",
-    email: "nancyellen@outlook.com",
-    phone: "US - 1-410-456-8314",
-    status: "pending",
-  },
-  {
-    id: "2",
-    name: "Katarina Sucic",
-    guests: 6,
-    date: "March 8, 2026",
-    time: "8:00 pm",
-    email: "ksucic00@gmail.com",
-    phone: "0958961199",
-    status: "pending",
-  },
-  {
-    id: "3",
-    name: "Marko Horvat",
-    guests: 2,
-    date: "March 15, 2026",
-    time: "7:00 pm",
-    email: "marko.h@gmail.com",
-    phone: "0912345678",
-    status: "confirmed",
-  },
-  {
-    id: "4",
-    name: "Ana Kovač",
-    guests: 4,
-    date: "March 20, 2026",
-    time: "9:00 pm",
-    email: "ana.kovac@yahoo.com",
-    phone: "0987654321",
-    status: "cancelled",
-  },
-];
-
-const statusColors: Record<BookingStatus, string> = {
+const statusColors: Record<ReservationStatus, string> = {
   pending: "bg-yellow-600/20 text-yellow-500 border border-yellow-600/30",
   confirmed: "bg-green-600/20 text-green-500 border border-green-600/30",
   cancelled: "bg-red-600/20 text-red-500 border border-red-600/30",
 };
 
 const AdminBookings = () => {
-  const [bookings, setBookings] = useState<Booking[]>(MOCK_BOOKINGS);
   const [filter, setFilter] = useState<FilterStatus>("all");
+  const queryClient = useQueryClient();
+
+  const { data: bookings = [], isLoading } = useQuery({
+    queryKey: ["reservations"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("reservations")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const updateStatus = useMutation({
+    mutationFn: async ({ id, status }: { id: string; status: ReservationStatus }) => {
+      const { error } = await supabase.from("reservations").update({ status }).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["reservations"] }),
+  });
 
   const filteredBookings = filter === "all" ? bookings : bookings.filter((b) => b.status === filter);
 
@@ -78,16 +46,29 @@ const AdminBookings = () => {
     cancelled: bookings.filter((b) => b.status === "cancelled").length,
   };
 
-  const updateStatus = (id: string, status: BookingStatus) => {
-    setBookings((prev) => prev.map((b) => (b.id === id ? { ...b, status } : b)));
-  };
-
   const filters: { key: FilterStatus; label: string }[] = [
     { key: "all", label: "All" },
     { key: "pending", label: "Pending" },
     { key: "confirmed", label: "Confirmed" },
     { key: "cancelled", label: "Cancelled" },
   ];
+
+  const formatDate = (dateStr: string) => {
+    const d = new Date(dateStr);
+    return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  };
+
+  const formatTime = (timeStr: string) => {
+    const [h, m] = timeStr.split(":");
+    const hour = parseInt(h);
+    const ampm = hour >= 12 ? "pm" : "am";
+    const h12 = hour % 12 || 12;
+    return `${h12}:${m} ${ampm}`;
+  };
+
+  if (isLoading) {
+    return <div className="text-center py-12 text-muted-foreground">Loading bookings...</div>;
+  }
 
   return (
     <div>
@@ -122,7 +103,6 @@ const AdminBookings = () => {
         )}
         {filteredBookings.map((booking) => (
           <div key={booking.id} className="border border-border rounded-sm p-5 space-y-3">
-            {/* Header */}
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="flex items-center gap-3">
                 <h3 className="font-semibold text-foreground text-lg">{booking.name}</h3>
@@ -136,15 +116,14 @@ const AdminBookings = () => {
               </span>
             </div>
 
-            {/* Details */}
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
               <span className="flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-red-400" />
-                {booking.date}
+                <Calendar className="w-3.5 h-3.5 text-destructive" />
+                {formatDate(booking.date)}
               </span>
               <span className="flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" />
-                {booking.time}
+                {formatTime(booking.time)}
               </span>
               <span className="flex items-center gap-1.5">
                 <Mail className="w-3.5 h-3.5" />
@@ -158,11 +137,10 @@ const AdminBookings = () => {
               )}
             </div>
 
-            {/* Actions */}
             <div className="flex flex-wrap gap-2 pt-1">
               {booking.status !== "confirmed" && (
                 <button
-                  onClick={() => updateStatus(booking.id, "confirmed")}
+                  onClick={() => updateStatus.mutate({ id: booking.id, status: "confirmed" })}
                   className="flex items-center gap-1.5 px-3 py-1.5 bg-green-700/30 text-green-400 text-xs font-medium rounded-sm hover:bg-green-700/50 transition-colors"
                 >
                   <CheckSquare className="w-3.5 h-3.5" />
@@ -171,7 +149,7 @@ const AdminBookings = () => {
               )}
               {booking.status !== "cancelled" && (
                 <button
-                  onClick={() => updateStatus(booking.id, "cancelled")}
+                  onClick={() => updateStatus.mutate({ id: booking.id, status: "cancelled" })}
                   className="flex items-center gap-1.5 px-3 py-1.5 bg-red-700/30 text-red-400 text-xs font-medium rounded-sm hover:bg-red-700/50 transition-colors"
                 >
                   <X className="w-3.5 h-3.5" />
