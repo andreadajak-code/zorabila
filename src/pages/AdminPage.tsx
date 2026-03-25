@@ -12,7 +12,7 @@ const AdminPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <PageHero title="Rezervacije Admin" breadcrumb="Rezervacije Admin" />
+      <PageHero title="Rezervacije Admin" backgroundImage="/images/about-hero.png" />
 
       <section className="py-12 md:py-20 px-4">
         <div className="max-w-5xl mx-auto">
