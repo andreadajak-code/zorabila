@@ -1,71 +1,165 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 import { Calendar, Pencil, X, Plus } from "lucide-react";
-
-interface ScheduleRule {
-  id: string;
-  days: string;
-  startTime: string;
-  endTime: string;
-}
-
-interface ExceptionRule {
-  id: string;
-  date: string;
-  startTime: string;
-  endTime: string;
-  note: string;
-}
+import { toast } from "sonner";
 
 const AdminSettings = () => {
-  const [scheduleRules, setScheduleRules] = useState<ScheduleRule[]>([
-    { id: "1", days: "Tue, Wed, Thu, Fri, Sat, Sun", startTime: "13:00", endTime: "16:00" },
-    { id: "2", days: "Tue, Wed, Thu, Fri, Sat, Sun", startTime: "20:00", endTime: "23:30" },
-  ]);
+  const queryClient = useQueryClient();
 
-  const [exceptions, setExceptions] = useState<ExceptionRule[]>([]);
+  // Fetch settings
+  const { data: settings = [] } = useQuery({
+    queryKey: ["reservation_settings"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("reservation_settings").select("*");
+      if (error) throw error;
+      return data;
+    },
+  });
 
+  // Fetch schedule rules
+  const { data: scheduleRules = [] } = useQuery({
+    queryKey: ["schedule_rules"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("schedule_rules").select("*").order("start_time");
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  // Fetch exceptions
+  const { data: exceptions = [] } = useQuery({
+    queryKey: ["schedule_exceptions"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("schedule_exceptions").select("*").order("exception_date");
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  // Helper to get setting value
+  const getSetting = (key: string, fallback: any) => {
+    const s = settings.find((s) => s.key === key);
+    return s ? (typeof s.value === "string" ? s.value : JSON.stringify(s.value)) : fallback;
+  };
+  const getSettingRaw = (key: string, fallback: any) => {
+    const s = settings.find((s) => s.key === key);
+    return s ? s.value : fallback;
+  };
+
+  // Local state from DB
   const [earlyBookings, setEarlyBookings] = useState("any");
   const [lateBookings, setLateBookings] = useState("1hour");
   const [datePreSelection, setDatePreSelection] = useState("today_valid");
   const [timeInterval, setTimeInterval] = useState("30");
-
   const [minParty, setMinParty] = useState(1);
   const [maxParty, setMaxParty] = useState(20);
   const [maxPerSlot, setMaxPerSlot] = useState(0);
   const [requirePhone, setRequirePhone] = useState(false);
-
   const [enableFee, setEnableFee] = useState(false);
   const [feeAmount, setFeeAmount] = useState(10);
   const [feeCurrency, setFeeCurrency] = useState("€");
 
-  const removeScheduleRule = (id: string) => {
-    setScheduleRules((prev) => prev.filter((r) => r.id !== id));
-  };
+  // Sync from DB
+  useEffect(() => {
+    if (settings.length > 0) {
+      setEarlyBookings(getSetting("early_bookings", "any"));
+      setLateBookings(getSetting("late_bookings", "1hour"));
+      setDatePreSelection(getSetting("date_pre_selection", "today_valid"));
+      setTimeInterval(getSetting("time_interval", "30"));
+      setMinParty(Number(getSettingRaw("min_party_size", 1)));
+      setMaxParty(Number(getSettingRaw("max_party_size", 20)));
+      setMaxPerSlot(Number(getSettingRaw("max_per_slot", 0)));
+      setRequirePhone(getSettingRaw("require_phone", false) === true);
+      setEnableFee(getSettingRaw("enable_fee", false) === true);
+      setFeeAmount(Number(getSettingRaw("fee_amount", 10)));
+      setFeeCurrency(getSetting("fee_currency", "€"));
+    }
+  }, [settings]);
 
-  const addScheduleRule = () => {
-    setScheduleRules((prev) => [
-      ...prev,
-      { id: Date.now().toString(), days: "Mon, Tue, Wed, Thu, Fri", startTime: "12:00", endTime: "22:00" },
-    ]);
-  };
+  // Save settings mutation
+  const saveMutation = useMutation({
+    mutationFn: async () => {
+      const updates: Record<string, any> = {
+        early_bookings: earlyBookings,
+        late_bookings: lateBookings,
+        date_pre_selection: datePreSelection,
+        time_interval: timeInterval,
+        min_party_size: minParty,
+        max_party_size: maxParty,
+        max_per_slot: maxPerSlot,
+        require_phone: requirePhone,
+        enable_fee: enableFee,
+        fee_amount: feeAmount,
+        fee_currency: feeCurrency,
+      };
+      for (const [key, value] of Object.entries(updates)) {
+        const { error } = await supabase
+          .from("reservation_settings")
+          .update({ value: JSON.parse(JSON.stringify(value)) })
+          .eq("key", key);
+        if (error) throw error;
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["reservation_settings"] });
+      toast.success("Settings saved successfully!");
+    },
+    onError: () => toast.error("Failed to save settings."),
+  });
 
-  const addException = () => {
-    setExceptions((prev) => [
-      ...prev,
-      { id: Date.now().toString(), date: "", startTime: "", endTime: "", note: "" },
-    ]);
-  };
+  // Schedule rule mutations
+  const deleteRule = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("schedule_rules").delete().eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["schedule_rules"] }),
+  });
 
-  const removeException = (id: string) => {
-    setExceptions((prev) => prev.filter((e) => e.id !== id));
-  };
+  const addRule = useMutation({
+    mutationFn: async () => {
+      const { error } = await supabase.from("schedule_rules").insert({
+        days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+        start_time: "12:00",
+        end_time: "22:00",
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["schedule_rules"] }),
+  });
+
+  // Exception mutations
+  const addException = useMutation({
+    mutationFn: async () => {
+      const { error } = await supabase.from("schedule_exceptions").insert({
+        exception_date: new Date().toISOString().split("T")[0],
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["schedule_exceptions"] }),
+  });
+
+  const deleteException = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("schedule_exceptions").delete().eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["schedule_exceptions"] }),
+  });
+
+  const updateException = useMutation({
+    mutationFn: async ({ id, field, value }: { id: string; field: string; value: string | null }) => {
+      const { error } = await supabase.from("schedule_exceptions").update({ [field]: value || null }).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["schedule_exceptions"] }),
+  });
 
   const selectClass =
     "bg-input border border-border text-foreground text-sm px-3 py-2 rounded-sm focus:outline-none focus:ring-1 focus:ring-primary w-full sm:w-64";
   const inputClass =
     "bg-input border border-border text-foreground text-sm px-3 py-2 rounded-sm focus:outline-none focus:ring-1 focus:ring-primary";
-  const labelClass = "text-foreground font-semibold text-sm";
-  const descClass = "text-muted-foreground text-xs mt-0.5";
 
   return (
     <div className="space-y-10">
@@ -77,20 +171,17 @@ const AdminSettings = () => {
         <div className="space-y-3 mb-4">
           {scheduleRules.map((rule) => (
             <div key={rule.id} className="flex flex-wrap items-center gap-3 bg-secondary/50 border border-border rounded-sm px-4 py-3">
-              <Calendar className="w-4 h-4 text-red-400 shrink-0" />
-              <span className="text-sm text-foreground font-medium">{rule.days}</span>
+              <Calendar className="w-4 h-4 text-destructive shrink-0" />
+              <span className="text-sm text-foreground font-medium">{(rule.days as string[]).join(", ")}</span>
               <span className="text-muted-foreground text-sm">●</span>
               <span className="text-sm text-muted-foreground">
-                {rule.startTime} – {rule.endTime}
+                {rule.start_time?.slice(0, 5)} – {rule.end_time?.slice(0, 5)}
               </span>
               <div className="ml-auto flex gap-2">
                 <button className="text-primary hover:text-primary/80 transition-colors">
                   <Pencil className="w-4 h-4" />
                 </button>
-                <button
-                  onClick={() => removeScheduleRule(rule.id)}
-                  className="text-red-400 hover:text-red-300 transition-colors"
-                >
+                <button onClick={() => deleteRule.mutate(rule.id)} className="text-destructive hover:text-destructive/80 transition-colors">
                   <X className="w-4 h-4" />
                 </button>
               </div>
@@ -99,7 +190,7 @@ const AdminSettings = () => {
         </div>
 
         <button
-          onClick={addScheduleRule}
+          onClick={() => addRule.mutate()}
           className="flex items-center gap-2 px-4 py-2 bg-secondary text-foreground text-xs font-medium rounded-sm hover:bg-muted transition-colors border border-border"
         >
           <Plus className="w-3.5 h-3.5" />
@@ -117,17 +208,26 @@ const AdminSettings = () => {
         <div className="space-y-3 mb-4">
           {exceptions.map((exc) => (
             <div key={exc.id} className="flex flex-wrap items-center gap-3 bg-secondary/50 border border-border rounded-sm px-4 py-3">
-              <input type="date" className={inputClass + " w-40"} value={exc.date} onChange={(e) => {
-                setExceptions(prev => prev.map(ex => ex.id === exc.id ? { ...ex, date: e.target.value } : ex));
-              }} />
-              <input type="time" className={inputClass + " w-28"} value={exc.startTime} placeholder="Start" onChange={(e) => {
-                setExceptions(prev => prev.map(ex => ex.id === exc.id ? { ...ex, startTime: e.target.value } : ex));
-              }} />
+              <input
+                type="date"
+                className={inputClass + " w-40"}
+                value={exc.exception_date}
+                onChange={(e) => updateException.mutate({ id: exc.id, field: "exception_date", value: e.target.value })}
+              />
+              <input
+                type="time"
+                className={inputClass + " w-28"}
+                value={exc.start_time?.slice(0, 5) || ""}
+                onChange={(e) => updateException.mutate({ id: exc.id, field: "start_time", value: e.target.value })}
+              />
               <span className="text-muted-foreground">–</span>
-              <input type="time" className={inputClass + " w-28"} value={exc.endTime} placeholder="End" onChange={(e) => {
-                setExceptions(prev => prev.map(ex => ex.id === exc.id ? { ...ex, endTime: e.target.value } : ex));
-              }} />
-              <button onClick={() => removeException(exc.id)} className="text-red-400 hover:text-red-300 ml-auto">
+              <input
+                type="time"
+                className={inputClass + " w-28"}
+                value={exc.end_time?.slice(0, 5) || ""}
+                onChange={(e) => updateException.mutate({ id: exc.id, field: "end_time", value: e.target.value })}
+              />
+              <button onClick={() => deleteException.mutate(exc.id)} className="text-destructive hover:text-destructive/80 ml-auto">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -135,7 +235,7 @@ const AdminSettings = () => {
         </div>
 
         <button
-          onClick={addException}
+          onClick={() => addException.mutate()}
           className="flex items-center gap-2 px-4 py-2 bg-secondary text-foreground text-xs font-medium rounded-sm hover:bg-muted transition-colors border border-border"
         >
           <Plus className="w-3.5 h-3.5" />
@@ -236,8 +336,12 @@ const AdminSettings = () => {
 
       {/* SAVE */}
       <div className="border-t border-border pt-8">
-        <button className="px-6 py-2.5 bg-primary text-primary-foreground text-sm font-semibold tracking-wider rounded-sm hover:bg-primary/90 transition-colors">
-          Save Changes
+        <button
+          onClick={() => saveMutation.mutate()}
+          disabled={saveMutation.isPending}
+          className="px-6 py-2.5 bg-primary text-primary-foreground text-sm font-semibold tracking-wider rounded-sm hover:bg-primary/90 transition-colors disabled:opacity-50"
+        >
+          {saveMutation.isPending ? "Saving..." : "Save Changes"}
         </button>
       </div>
     </div>
