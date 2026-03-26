@@ -1,0 +1,1 @@
+ALTER TABLE reservation_settings ADD CONSTRAINT reservation_settings_key_unique UNIQUE (key);
