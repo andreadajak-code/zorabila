@@ -1,7 +1,7 @@
 const VideoSection = () => {
   return (
     <section
-      className="relative h-[40vh] sm:h-[50vh] md:h-[60vh] bg-cover bg-center md:bg-fixed flex items-center justify-center"
+      className="relative h-[40vh] sm:h-[50vh] md:h-[60vh] bg-cover bg-center bg-fixed flex items-center justify-center"
       style={{ backgroundImage: "url(/images/video-bg.png)" }}
     >
       <div className="absolute inset-0 bg-black/25" />
