@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import ThemeToggle from "@/components/ThemeToggle";
 import PageHero from "@/components/PageHero";
+import ParallaxSection from "@/components/ParallaxSection";
 import DecorSvg from "@/components/DecorSvg";
 import Footer from "@/components/Footer";
 
@@ -306,12 +307,7 @@ const MenuPage = () => {
       </section>
 
       {/* Parallax Image Break 1 */}
-      <section
-        className="relative h-[40vh] sm:h-[50vh] md:h-[60vh] bg-cover bg-center bg-fixed"
-        style={{ backgroundImage: "url(/images/menu-parallax-1.png)" }}
-      >
-        <div className="absolute inset-0 bg-black/25" />
-      </section>
+      <ParallaxSection backgroundImage="/images/menu-parallax-1.png" height="500px" speed={0.4} />
 
       <section className="max-w-3xl mx-auto px-6 py-16 sm:py-24">
         {/* Dessert */}
@@ -334,12 +330,7 @@ const MenuPage = () => {
       </section>
 
       {/* Parallax Image Break 2 */}
-      <section
-        className="relative h-[40vh] sm:h-[50vh] md:h-[60vh] bg-cover bg-center bg-fixed"
-        style={{ backgroundImage: "url(/images/menu-parallax-2.png)" }}
-      >
-        <div className="absolute inset-0 bg-black/25" />
-      </section>
+      <ParallaxSection backgroundImage="/images/menu-parallax-2.png" height="500px" speed={0.4} />
 
       {/* Wine & Champagne List */}
       <section className="bg-secondary/30 py-16 sm:py-24">
