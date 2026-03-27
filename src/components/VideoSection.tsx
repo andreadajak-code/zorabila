@@ -4,7 +4,7 @@ const VideoSection = () => {
       className="relative h-[40vh] sm:h-[50vh] md:h-[60vh] bg-cover bg-center md:bg-fixed flex items-center justify-center"
       style={{ backgroundImage: "url(/images/video-bg.png)" }}
     >
-      <div className="absolute inset-0 bg-background/40" />
+      <div className="absolute inset-0 bg-black/25" />
       <a
         href="#"
         className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-gold/50 flex items-center justify-center text-gold hover:border-gold hover:bg-gold/10 transition-all"

@@ -303,7 +303,17 @@ const MenuPage = () => {
         <MenuSection title="Za Početak // For Starters" items={starters} />
         <MenuSection title="Toplo // Warm" items={warmDishes} />
         <MenuSection title="Za Glavno // Main Course" items={mainCourse} />
+      </section>
 
+      {/* Parallax Image Break 1 */}
+      <section
+        className="relative h-[40vh] sm:h-[50vh] md:h-[60vh] bg-cover bg-center bg-fixed"
+        style={{ backgroundImage: "url(/images/menu-parallax-1.png)" }}
+      >
+        <div className="absolute inset-0 bg-black/25" />
+      </section>
+
+      <section className="max-w-3xl mx-auto px-6 py-16 sm:py-24">
         {/* Dessert */}
         <div className="text-center py-12">
           <p className="text-gold font-cursive text-lg mb-2">a la carte</p>
@@ -321,6 +331,14 @@ const MenuPage = () => {
             Be sure to ask your hosts about the sweet treats they have available.
           </p>
         </div>
+      </section>
+
+      {/* Parallax Image Break 2 */}
+      <section
+        className="relative h-[40vh] sm:h-[50vh] md:h-[60vh] bg-cover bg-center bg-fixed"
+        style={{ backgroundImage: "url(/images/menu-parallax-2.png)" }}
+      >
+        <div className="absolute inset-0 bg-black/25" />
       </section>
 
       {/* Wine & Champagne List */}
