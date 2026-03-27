@@ -309,24 +309,22 @@ const MenuPage = () => {
       {/* Parallax Image Break 1 */}
       <ParallaxSection backgroundImage="/images/menu-parallax-1.png" height="500px" speed={0.4} />
 
-      <section className="max-w-3xl mx-auto px-6 py-16 sm:py-24">
-        {/* Dessert */}
-        <div className="text-center py-12">
-          <p className="text-gold font-cursive text-lg mb-2">a la carte</p>
-          <div className="flex items-center justify-center gap-4 mb-6">
-            <DecorSvg />
-            <h3 className="text-xl md:text-2xl uppercase tracking-widest-xl font-light text-foreground">
-              Slatko // Dolce
-            </h3>
-            <DecorSvg />
-          </div>
-          <p className="text-foreground/60 font-light text-sm leading-relaxed">
-            Svakako pitajte svoje domaćine što imaju slatko u ponudi.
-          </p>
-          <p className="text-foreground/60 font-light text-sm leading-relaxed mt-1">
-            Be sure to ask your hosts about the sweet treats they have available.
-          </p>
+      {/* Dessert */}
+      <section className="max-w-3xl mx-auto px-6 py-16 sm:py-24 text-center">
+        <p className="text-gold font-cursive text-lg mb-2">a la carte</p>
+        <div className="flex items-center justify-center gap-4 mb-6">
+          <DecorSvg />
+          <h3 className="text-xl md:text-2xl uppercase tracking-widest-xl font-light text-foreground">
+            Slatko // Dolce
+          </h3>
+          <DecorSvg />
         </div>
+        <p className="text-foreground/60 font-light text-sm leading-relaxed">
+          Svakako pitajte svoje domaćine što imaju slatko u ponudi.
+        </p>
+        <p className="text-foreground/60 font-light text-sm leading-relaxed mt-1">
+          Be sure to ask your hosts about the sweet treats they have available.
+        </p>
       </section>
 
       {/* Parallax Image Break 2 */}
