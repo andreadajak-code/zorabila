@@ -207,7 +207,7 @@ const MenuPage = () => {
       <Navbar />
       <ThemeToggle />
 
-      <PageHero title="Our Menu" backgroundImage="/images/menu-hero.png" />
+      <PageHero title="Our Menu" backgroundImage="/images/zora-bila-7.png" />
 
       {/* Welcome Section */}
       <section className="max-w-4xl mx-auto px-6 py-16 sm:py-24 text-center">
