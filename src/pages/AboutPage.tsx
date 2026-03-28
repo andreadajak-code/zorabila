@@ -4,7 +4,6 @@ import PageHero from "@/components/PageHero";
 import DecorSvg from "@/components/DecorSvg";
 import ArtDecoPattern from "@/components/ArtDecoPattern";
 import TestimonialsSection from "@/components/TestimonialsSection";
-import VideoSection from "@/components/VideoSection";
 import Footer from "@/components/Footer";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
@@ -28,13 +27,9 @@ const AboutPage = () => {
           {/* Left column - Art Deco Pattern */}
           <div
             ref={patternReveal.ref}
-            className={`hidden lg:flex justify-center items-center pt-24 transition-all duration-1000 ease-out ${
-              patternReveal.isVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-8"
-            }`}
+            className="hidden lg:flex justify-center items-center pt-24"
           >
-            <ArtDecoPattern className="w-48 h-auto" />
+            <ArtDecoPattern className="w-48 h-auto" animate={patternReveal.isVisible} />
           </div>
 
           {/* Center column - Title & Text */}
@@ -102,9 +97,6 @@ const AboutPage = () => {
           </div>
         </div>
       </section>
-
-      {/* Video / Parallax Section */}
-      <VideoSection />
 
       {/* Testimonials */}
       <TestimonialsSection />
