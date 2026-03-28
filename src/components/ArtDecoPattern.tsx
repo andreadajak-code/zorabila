@@ -1,21 +1,40 @@
-const ArtDecoPattern = ({ className = "" }: { className?: string }) => (
-  <svg
-    version="1.1"
-    xmlns="http://www.w3.org/2000/svg"
-    x="0px"
-    y="0px"
-    width="303.083px"
-    height="305.563px"
-    viewBox="0 0 303.083 305.563"
-    enableBackground="new 0 0 303.083 305.563"
-    className={className}
-  >
-    <path
-      fill="none"
-      className="stroke-gold"
-      strokeWidth="1.5"
-      strokeMiterlimit="10"
-      d="M36.927,251.827L1.428,190.62L72.426,67.954
+import { useEffect, useRef, useState } from "react";
+
+const ArtDecoPattern = ({ className = "", animate = false }: { className?: string; animate?: boolean }) => {
+  const pathRef = useRef<SVGPathElement>(null);
+  const [pathLength, setPathLength] = useState(0);
+
+  useEffect(() => {
+    if (pathRef.current) {
+      const length = pathRef.current.getTotalLength();
+      setPathLength(length);
+    }
+  }, []);
+
+  return (
+    <svg
+      version="1.1"
+      xmlns="http://www.w3.org/2000/svg"
+      x="0px"
+      y="0px"
+      width="303.083px"
+      height="305.563px"
+      viewBox="0 0 303.083 305.563"
+      enableBackground="new 0 0 303.083 305.563"
+      className={className}
+    >
+      <path
+        ref={pathRef}
+        fill="none"
+        className="stroke-gold"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        style={{
+          strokeDasharray: pathLength || 10000,
+          strokeDashoffset: animate ? 0 : (pathLength || 10000),
+          transition: "stroke-dashoffset 3s ease-out",
+        }}
+        d="M36.927,251.827L1.428,190.62L72.426,67.954
 	L53.591,35.415 M36.927,251.827l35.499-61.207L12.86,87.705 M107.925,6.621l35.499,61.333L72.426,190.62l65.733,113.572
 	 M85.728,290.305l57.696-99.685L72.426,67.954l35.47-61.282 M176.85,3.041l37.572,64.913L143.424,190.62l60.398,104.352
 	 M148.419,304.655l66.003-114.035L143.424,67.954L180.614,3.7 M281.166,75.306L214.422,190.62l41.37,71.478 M233.9,279.635
@@ -43,8 +62,9 @@ const ArtDecoPattern = ({ className = "" }: { className?: string }) => (
 	v26.128 M143.424,257.104v47.4 M214.422,257.104v33.414 M107.925,195.776v56.051 M178.923,195.776v56.051 M249.921,195.776v56.051
 	 M72.426,134.444v56.051 M143.424,134.444v56.051 M214.422,134.444v56.051 M285.42,134.444v56.051 M107.925,73.112v56.051
 	 M178.923,73.112v56.051 M249.921,73.112v56.051 M143.424,11.903v56.051 M214.422,14.818v53.136 M137.838,304.162"
-    />
-  </svg>
-);
+      />
+    </svg>
+  );
+};
 
 export default ArtDecoPattern;
