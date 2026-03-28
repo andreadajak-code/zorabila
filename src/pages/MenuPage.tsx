@@ -305,6 +305,12 @@ const MenuPage = () => {
       {/* À La Carte Sections */}
       <section className="max-w-3xl mx-auto px-6 pb-16 sm:pb-24">
         <MenuSection title="Za Početak // For Starters" items={starters} />
+      </section>
+
+      {/* Parallax Image Break 1 */}
+      <ParallaxSection backgroundImage="/images/menu-parallax-1.png" height="500px" speed={0.4} />
+
+      <section className="max-w-3xl mx-auto px-6 pb-16 sm:pb-24">
         <MenuSection title="Toplo // Warm" items={warmDishes} />
         <MenuSection title="Za Glavno // Main Course" items={mainCourse} />
       </section>
