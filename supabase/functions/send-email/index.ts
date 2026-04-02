@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { SmtpClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
+import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -27,13 +27,16 @@ serve(async (req) => {
       throw new Error("SMTP_PASSWORD is not configured");
     }
 
-    const client = new SmtpClient();
-
-    await client.connectTLS({
-      hostname: "smtp.hostinger.com",
-      port: 465,
-      username: "info@zorabila.com",
-      password: smtpPassword,
+    const client = new SMTPClient({
+      connection: {
+        hostname: "smtp.hostinger.com",
+        port: 465,
+        tls: true,
+        auth: {
+          username: "info@zorabila.com",
+          password: smtpPassword,
+        },
+      },
     });
 
     await client.send({
