@@ -233,7 +233,7 @@ const AdminBookings = () => {
               )}
               {booking.status !== "cancelled" && (
                 <button
-                  onClick={() => updateStatus.mutate({ id: booking.id, status: "cancelled" })}
+                  onClick={() => updateStatus.mutate({ id: booking.id, status: "cancelled", booking })}
                   className="flex items-center gap-1.5 px-3 py-1.5 bg-red-700/30 text-red-400 text-xs font-medium rounded-sm hover:bg-red-700/50 transition-colors"
                 >
                   <X className="w-3.5 h-3.5" />
