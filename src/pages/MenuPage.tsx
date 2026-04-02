@@ -259,35 +259,44 @@ const MenuPage = () => {
             <p className="mt-2">*Tasting menu is prepared only for the whole table, and it cannot be combined with our à la carte offer. Enjoy!</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-            {tastingMenus.map((menu, i) => (
-              <div key={i} className="text-center">
-                <img
-                  src={menu.image}
-                  alt={`Tasting menu ${i + 1}`}
-                  className="w-48 sm:w-56 h-48 sm:h-56 object-contain mx-auto mb-6"
-                  loading="lazy"
-                />
-                <p className="text-foreground/50 text-xs uppercase tracking-widest-xl mb-2">per person</p>
-                <p className="text-gold text-3xl sm:text-4xl font-light mb-4">{menu.price}</p>
-                <p className="text-foreground/60 font-light text-sm leading-relaxed">
-                  {menu.descCro}
-                </p>
-                <p className="text-foreground/60 font-light text-sm leading-relaxed mt-1">
-                  {menu.descEng}
-                </p>
-              </div>
-            ))}
-          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+            {/* 5 Courses Menu */}
+            <div className="text-center">
+              <img
+                src={tastingMenus[0].image}
+                alt="Tasting menu 1"
+                className="w-48 sm:w-56 h-48 sm:h-56 object-contain mx-auto mb-6"
+                loading="lazy"
+              />
+              <p className="text-foreground/50 text-xs uppercase tracking-widest-xl mb-2">per person</p>
+              <p className="text-gold text-3xl sm:text-4xl font-light mb-4">{tastingMenus[0].price}</p>
+              <p className="text-foreground/60 font-light text-sm leading-relaxed">{tastingMenus[0].descCro}</p>
+              <p className="text-foreground/60 font-light text-sm leading-relaxed mt-1">{tastingMenus[0].descEng}</p>
+            </div>
 
-          {/* Dish image between tasting and à la carte */}
-          <div className="mt-16 max-w-3xl mx-auto">
-            <img
-              src="/images/menu-dish.jpg"
-              alt="Featured dish"
-              className="w-full object-cover"
-              loading="lazy"
-            />
+            {/* Dish image in the middle */}
+            <div className="flex items-center justify-center h-full">
+              <img
+                src="/images/menu-dish.jpg"
+                alt="Featured dish"
+                className="w-full rounded-lg object-cover"
+                loading="lazy"
+              />
+            </div>
+
+            {/* Experience Menu */}
+            <div className="text-center">
+              <img
+                src={tastingMenus[1].image}
+                alt="Tasting menu 2"
+                className="w-48 sm:w-56 h-48 sm:h-56 object-contain mx-auto mb-6"
+                loading="lazy"
+              />
+              <p className="text-foreground/50 text-xs uppercase tracking-widest-xl mb-2">per person</p>
+              <p className="text-gold text-3xl sm:text-4xl font-light mb-4">{tastingMenus[1].price}</p>
+              <p className="text-foreground/60 font-light text-sm leading-relaxed">{tastingMenus[1].descCro}</p>
+              <p className="text-foreground/60 font-light text-sm leading-relaxed mt-1">{tastingMenus[1].descEng}</p>
+            </div>
           </div>
         </div>
       </section>
