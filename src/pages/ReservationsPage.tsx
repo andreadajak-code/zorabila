@@ -36,8 +36,9 @@ const ReservationsPage = () => {
       if (error) throw error;
       setSubmitted(true);
 
-      // Send email notification to restaurant
+      // Send notification emails (don't block on failure)
       try {
+        // Email to restaurant
         await supabase.functions.invoke("send-email", {
           body: {
             to: "info@zorabila.com",
@@ -52,6 +53,24 @@ const ReservationsPage = () => {
               <p><strong>Time:</strong> ${selectedTime}</p>
             `,
             replyTo: email,
+          },
+        });
+
+        // Confirmation email to customer
+        await supabase.functions.invoke("send-email", {
+          body: {
+            to: email,
+            subject: "Your Reservation at Zora Bila",
+            body: `
+              <h2>Thank you for your reservation, ${name}!</h2>
+              <p>We have received your booking request with the following details:</p>
+              <p><strong>Date:</strong> ${date}</p>
+              <p><strong>Time:</strong> ${selectedTime}</p>
+              <p><strong>Guests:</strong> ${partySize}</p>
+              <p>We will confirm your reservation shortly. If you have any questions, please don't hesitate to contact us.</p>
+              <br>
+              <p>Best regards,<br>Zora Bila</p>
+            `,
           },
         });
       } catch {
