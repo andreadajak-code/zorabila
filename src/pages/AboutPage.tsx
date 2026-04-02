@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-import ThemeToggle from "@/components/ThemeToggle";
+
 import PageHero from "@/components/PageHero";
 import DecorSvg from "@/components/DecorSvg";
 import ArtDecoPattern from "@/components/ArtDecoPattern";
