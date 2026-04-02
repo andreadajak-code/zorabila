@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-import ThemeToggle from "@/components/ThemeToggle";
+
 import PageHero from "@/components/PageHero";
 import ParallaxSection from "@/components/ParallaxSection";
 import DecorSvg from "@/components/DecorSvg";
