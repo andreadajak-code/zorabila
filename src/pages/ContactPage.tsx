@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
-import ThemeToggle from "@/components/ThemeToggle";
+
 import DecorSvg from "@/components/DecorSvg";
 import Footer from "@/components/Footer";
 
