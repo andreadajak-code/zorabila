@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-import ThemeToggle from "@/components/ThemeToggle";
+
 import PageHero from "@/components/PageHero";
 import DecorSvg from "@/components/DecorSvg";
 import ArtDecoPattern from "@/components/ArtDecoPattern";
@@ -16,7 +16,7 @@ const AboutPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <ThemeToggle />
+      
 
       <PageHero title="About Us" backgroundImage="/images/about-hero.png" />
 

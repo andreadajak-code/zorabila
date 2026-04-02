@@ -7,13 +7,13 @@ import TastingSection from "@/components/TastingSection";
 import VideoSection from "@/components/VideoSection";
 import BadgesSection from "@/components/BadgesSection";
 import Footer from "@/components/Footer";
-import ThemeToggle from "@/components/ThemeToggle";
+
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <ThemeToggle />
+      
       <HeroSlider />
       <AboutSection />
       <TestimonialsSection />

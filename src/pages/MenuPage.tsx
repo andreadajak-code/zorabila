@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-import ThemeToggle from "@/components/ThemeToggle";
+
 import PageHero from "@/components/PageHero";
 import ParallaxSection from "@/components/ParallaxSection";
 import DecorSvg from "@/components/DecorSvg";
@@ -205,7 +205,7 @@ const MenuPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <ThemeToggle />
+      
 
       <PageHero title="Our Menu" backgroundImage="/images/zora-bila-7.png" />
 

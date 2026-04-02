@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
-import ThemeToggle from "@/components/ThemeToggle";
+
 import Footer from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -45,7 +45,7 @@ const ReservationsPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <ThemeToggle />
+      
 
       <div className="pt-[70px]" />
       <div className="flex items-center justify-between max-w-6xl mx-auto px-6 py-8 sm:py-12">
