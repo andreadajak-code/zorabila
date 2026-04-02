@@ -224,7 +224,7 @@ const AdminBookings = () => {
             <div className="flex flex-wrap gap-2 pt-1">
               {booking.status !== "confirmed" && (
                 <button
-                  onClick={() => updateStatus.mutate({ id: booking.id, status: "confirmed" })}
+                  onClick={() => updateStatus.mutate({ id: booking.id, status: "confirmed", booking })}
                   className="flex items-center gap-1.5 px-3 py-1.5 bg-green-700/30 text-green-400 text-xs font-medium rounded-sm hover:bg-green-700/50 transition-colors"
                 >
                   <CheckSquare className="w-3.5 h-3.5" />
