@@ -35,6 +35,28 @@ const ReservationsPage = () => {
       });
       if (error) throw error;
       setSubmitted(true);
+
+      // Send email notification to restaurant
+      try {
+        await supabase.functions.invoke("send-email", {
+          body: {
+            to: "info@zorabila.com",
+            subject: `New Reservation: ${name} - ${date} at ${selectedTime}`,
+            body: `
+              <h2>New Reservation</h2>
+              <p><strong>Name:</strong> ${name}</p>
+              <p><strong>Email:</strong> ${email}</p>
+              <p><strong>Phone:</strong> ${phone || "N/A"}</p>
+              <p><strong>Guests:</strong> ${partySize}</p>
+              <p><strong>Date:</strong> ${date}</p>
+              <p><strong>Time:</strong> ${selectedTime}</p>
+            `,
+            replyTo: email,
+          },
+        });
+      } catch {
+        // Don't block the reservation if email fails
+      }
     } catch {
       toast.error("Failed to submit reservation. Please try again.");
     } finally {
