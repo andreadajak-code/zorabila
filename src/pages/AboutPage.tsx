@@ -16,7 +16,7 @@ const AboutPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <ThemeToggle />
+      
 
       <PageHero title="About Us" backgroundImage="/images/about-hero.png" />
 

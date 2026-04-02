@@ -205,7 +205,7 @@ const MenuPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <ThemeToggle />
+      
 
       <PageHero title="Our Menu" backgroundImage="/images/zora-bila-7.png" />
 
