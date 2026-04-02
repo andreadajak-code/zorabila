@@ -30,12 +30,95 @@ const AdminBookings = () => {
     },
   });
 
+  const { data: settings = [] } = useQuery({
+    queryKey: ["reservation_settings"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("reservation_settings").select("*");
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const getSetting = (key: string, fallback: string) => {
+    const s = settings.find((s) => s.key === key);
+    if (!s) return fallback;
+    return typeof s.value === "string" ? s.value : JSON.stringify(s.value);
+  };
+
+  const getSettingBool = (key: string, fallback: boolean) => {
+    const s = settings.find((s) => s.key === key);
+    return s ? s.value === true : fallback;
+  };
+
+  const replacePlaceholders = (template: string, booking: any) => {
+    return template
+      .replace(/\{name\}/g, booking.name)
+      .replace(/\{email\}/g, booking.email)
+      .replace(/\{phone\}/g, booking.phone || "N/A")
+      .replace(/\{party_size\}/g, String(booking.guests))
+      .replace(/\{date\}/g, booking.date)
+      .replace(/\{time\}/g, booking.time)
+      .replace(/\{status\}/g, booking.status)
+      .replace(/\{id\}/g, booking.id)
+      .replace(/\{restaurant\}/g, "Zora Bila");
+  };
+
+  const sendStatusEmail = async (booking: any, newStatus: ReservationStatus) => {
+    try {
+      const adminEmail = getSetting("admin_notification_email", "");
+
+      // Determine which notification block to use
+      const blockKey = newStatus === "confirmed" ? "notify_customer_confirmed" : "notify_customer_cancelled";
+      const subjectKey = newStatus === "confirmed" ? "notify_customer_confirmed_subject" : "notify_customer_cancelled_subject";
+      const bodyKey = newStatus === "confirmed" ? "notify_customer_confirmed_body" : "notify_customer_cancelled_body";
+
+      const isEnabled = getSettingBool(blockKey, true);
+      if (!isEnabled) return;
+
+      const updatedBooking = { ...booking, status: newStatus };
+      const subject = replacePlaceholders(
+        getSetting(subjectKey, `Your reservation has been ${newStatus}`),
+        updatedBooking
+      );
+      const body = replacePlaceholders(
+        getSetting(bodyKey, `Dear {name}, your reservation for {date} at {time} has been ${newStatus}.`),
+        updatedBooking
+      );
+
+      // Send to customer
+      await supabase.functions.invoke("send-email", {
+        body: {
+          to: booking.email,
+          subject,
+          body: body.replace(/\n/g, "<br>"),
+        },
+      });
+
+      // Also notify admin if configured
+      if (adminEmail) {
+        await supabase.functions.invoke("send-email", {
+          body: {
+            to: adminEmail,
+            subject: `Reservation ${newStatus}: ${booking.name} - ${booking.date}`,
+            body: `<p>Reservation for <strong>${booking.name}</strong> on ${booking.date} at ${booking.time} has been <strong>${newStatus}</strong>.</p>`,
+          },
+        });
+      }
+    } catch {
+      // Don't block status update if email fails
+    }
+  };
+
   const updateStatus = useMutation({
-    mutationFn: async ({ id, status }: { id: string; status: ReservationStatus }) => {
+    mutationFn: async ({ id, status, booking }: { id: string; status: ReservationStatus; booking: any }) => {
       const { error } = await supabase.from("reservations").update({ status }).eq("id", id);
       if (error) throw error;
+      await sendStatusEmail(booking, status);
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["reservations"] }),
+    onSuccess: (_data, variables) => {
+      queryClient.invalidateQueries({ queryKey: ["reservations"] });
+      toast.success(`Reservation ${variables.status} and email sent.`);
+    },
   });
 
   const filteredBookings = filter === "all" ? bookings : bookings.filter((b) => b.status === filter);
