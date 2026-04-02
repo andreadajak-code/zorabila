@@ -1,18 +1,52 @@
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
-
 import DecorSvg from "@/components/DecorSvg";
 import Footer from "@/components/Footer";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 const ContactPage = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
+
+  const handleSubmit = async () => {
+    if (!name || !email || !message) {
+      toast.error("Please fill in all fields.");
+      return;
+    }
+    setSending(true);
+    try {
+      const { error } = await supabase.functions.invoke("send-email", {
+        body: {
+          to: "info@zorabila.com",
+          subject: `Contact Form: ${name}`,
+          body: `
+            <h2>New Contact Form Message</h2>
+            <p><strong>Name:</strong> ${name}</p>
+            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Message:</strong></p>
+            <p>${message.replace(/\n/g, "<br>")}</p>
+          `,
+          replyTo: email,
+        },
+      });
+      if (error) throw error;
+      toast.success("Message sent successfully!");
+      setName("");
+      setEmail("");
+      setMessage("");
+    } catch {
+      toast.error("Failed to send message. Please try again.");
+    } finally {
+      setSending(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      
 
       <div className="pt-[70px]" />
 
@@ -67,8 +101,12 @@ const ContactPage = () => {
                 rows={5}
                 className="w-full bg-transparent border-b border-border/50 text-foreground px-0 py-3 text-sm font-light focus:outline-none focus:border-gold transition-colors placeholder:text-foreground/30 resize-none"
               />
-              <button className="border border-gold text-gold uppercase tracking-widest-xl text-xs px-10 py-4 hover:bg-gold hover:text-primary-foreground transition-all font-light">
-                Send
+              <button
+                onClick={handleSubmit}
+                disabled={sending}
+                className="border border-gold text-gold uppercase tracking-widest-xl text-xs px-10 py-4 hover:bg-gold hover:text-primary-foreground transition-all font-light disabled:opacity-50"
+              >
+                {sending ? "Sending..." : "Send"}
               </button>
             </div>
           </div>
