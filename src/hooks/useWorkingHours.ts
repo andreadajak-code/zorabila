@@ -21,7 +21,7 @@ export function useWorkingHours() {
         .eq("key", "working_hours")
         .maybeSingle();
       if (data?.value && Array.isArray(data.value)) {
-        return data.value as WorkingHoursEntry[];
+        return data.value as unknown as WorkingHoursEntry[];
       }
       return DEFAULT_HOURS;
     },
