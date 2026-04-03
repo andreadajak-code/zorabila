@@ -1,33 +1,49 @@
+import { useScrollReveal } from "@/hooks/useScrollReveal";
+
 const BadgesSection = () => {
+  const ref = useScrollReveal(0.2);
+
   return (
-    <section id="contact" className="bg-background py-12 sm:py-16">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-12">
-        <img
-          src="/images/badge-sluurpy.png"
-          alt="Sluurpy badge"
-          className="w-20 h-20 sm:w-24 sm:h-24 object-contain"
-          loading="lazy"
-        />
-        <div className="text-center">
-          <a href="#" className="text-gold text-sm block mb-1">Zora Bila</a>
-          <p className="text-foreground/60 text-xs">Recommended</p>
-          <a href="#" className="text-foreground/40 text-xs">Restaurant Guru</a>
-          <p className="text-foreground/40 text-xs">2023</p>
+    <section
+      ref={ref.ref}
+      id="contact"
+      className={`bg-background py-16 sm:py-24 transition-all duration-1000 ease-[cubic-bezier(0.19,1,0.22,1)] ${
+        ref.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+      }`}
+    >
+      <div className="max-w-4xl mx-auto px-6 sm:px-8">
+        {/* Badges row */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-10 sm:gap-16">
+          <div className="flex items-center gap-6">
+            <img
+              src="/images/badge-sluurpy.png"
+              alt="Sluurpy badge"
+              className="w-16 h-16 sm:w-20 sm:h-20 object-contain opacity-70"
+              loading="lazy"
+            />
+            <div>
+              <p className="text-gold/70 text-sm tracking-wider">Zora Bila</p>
+              <p className="text-foreground/30 text-xs font-light">Recommended</p>
+              <p className="text-foreground/25 text-xs font-light">Restaurant Guru · 2023</p>
+            </div>
+          </div>
         </div>
-      </div>
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 mt-8 sm:mt-12 flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-12">
-        <img
-          src="/images/hamag.png"
-          alt="HAMAG"
-          className="h-12 sm:h-16 object-contain"
-          loading="lazy"
-        />
-        <img
-          src="/images/eu-transparent.png"
-          alt="EU"
-          className="h-12 sm:h-16 object-contain"
-          loading="lazy"
-        />
+
+        {/* EU / HAMAG — subtle */}
+        <div className="mt-12 sm:mt-16 flex items-center justify-center gap-10 opacity-40">
+          <img
+            src="/images/hamag.png"
+            alt="HAMAG"
+            className="h-10 sm:h-12 object-contain"
+            loading="lazy"
+          />
+          <img
+            src="/images/eu-transparent.png"
+            alt="EU"
+            className="h-10 sm:h-12 object-contain"
+            loading="lazy"
+          />
+        </div>
       </div>
     </section>
   );

@@ -1,63 +1,105 @@
 import { Link } from "react-router-dom";
-import DecorSvg from "./DecorSvg";
+import { motion } from "framer-motion";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const AboutSection = () => {
+  const bookRef = useScrollReveal(0.2);
+  const storyRef = useScrollReveal(0.15);
+  const imgLeftRef = useScrollReveal(0.15);
+  const imgRightRef = useScrollReveal(0.15);
+
   return (
     <section id="about" className="bg-background">
-      {/* Book a Table */}
-      <div id="reservations" className="text-center py-12 sm:py-16 bg-secondary/50 px-4">
-        <p className="text-gold font-cursive text-base sm:text-lg mb-2">Reservations</p>
-        <div className="flex items-center justify-center gap-3 sm:gap-4 mb-6">
-          <DecorSvg className="w-8 sm:w-auto" />
-          <h2 className="text-xl sm:text-2xl md:text-3xl uppercase tracking-widest-xl font-light text-foreground">
+      {/* Book a Table — cinematic CTA */}
+      <div
+        ref={bookRef.ref}
+        id="reservations"
+        className="relative py-24 sm:py-32 overflow-hidden"
+      >
+        {/* Subtle gradient background */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/40 to-background" />
+        
+        <div className={`relative text-center transition-all duration-1000 ease-[cubic-bezier(0.19,1,0.22,1)] ${
+          bookRef.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        }`}>
+          <p className="text-gold font-cursive text-lg sm:text-xl mb-4 opacity-80">
+            Reservations
+          </p>
+          
+          {/* Decorative line */}
+          <div className={`w-16 h-[1px] bg-gold/30 mx-auto mb-8 transition-transform duration-1000 delay-200 origin-center ${
+            bookRef.isVisible ? "scale-x-100" : "scale-x-0"
+          }`} />
+          
+          <h2 className="text-2xl sm:text-3xl md:text-4xl uppercase tracking-widest-xl font-extralight text-foreground mb-10">
             Book a Table
           </h2>
-          <DecorSvg className="w-8 sm:w-auto" />
+          
+          <Link
+            to="/reservations"
+            className="group relative inline-block border border-gold/40 text-gold uppercase tracking-widest-xl text-[11px] px-12 py-5 hover:border-gold transition-all duration-700 font-light btn-glow"
+          >
+            <span className="relative z-10 group-hover:text-gold-light transition-colors duration-700">
+              Reserve
+            </span>
+          </Link>
         </div>
-        <Link
-          to="/reservations"
-          className="inline-block border border-gold text-gold uppercase tracking-widest-xl text-xs px-8 sm:px-10 py-3 sm:py-4 hover:bg-gold hover:text-primary-foreground transition-all font-light"
-        >
-          Book
-        </Link>
       </div>
 
-      {/* About Us */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-        <div className="text-center mb-10 sm:mb-12">
-          <p className="text-gold font-cursive text-base sm:text-lg mb-2">Our Story</p>
-          <div className="flex items-center justify-center gap-3 sm:gap-4">
-            <DecorSvg className="w-8 sm:w-auto" />
-            <h2 className="text-xl sm:text-2xl md:text-3xl uppercase tracking-widest-xl font-light text-foreground">
-              About Us
-            </h2>
-            <DecorSvg className="w-8 sm:w-auto" />
-          </div>
+      {/* About Us — editorial asymmetric layout */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-20 sm:py-32">
+        <div
+          ref={storyRef.ref}
+          className={`mb-20 sm:mb-28 max-w-2xl transition-all duration-1000 ease-[cubic-bezier(0.19,1,0.22,1)] ${
+            storyRef.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
+          }`}
+        >
+          <p className="text-gold font-cursive text-lg mb-4 opacity-80">Our Story</p>
+          <div className={`w-12 h-[1px] bg-gold/30 mb-8 transition-transform duration-1000 delay-300 origin-left ${
+            storyRef.isVisible ? "scale-x-100" : "scale-x-0"
+          }`} />
+          <h2 className="text-2xl sm:text-3xl md:text-4xl uppercase tracking-widest-xl font-extralight text-foreground mb-8 leading-[1.3]">
+            About Us
+          </h2>
+          <p className="text-foreground/50 font-light leading-[2] text-sm sm:text-[15px]">
+            Zora bila by Sandra & Dane is a family and life project of Sandra and Dane Tahirovic. 
+            The facility has been operating since 2011, and as we like to say, gastronomy is our life. 
+            A life that daily seeks a new performance and excellence, similar to that of a live concert.
+          </p>
         </div>
-        <p className="text-center text-foreground/70 font-light leading-relaxed max-w-3xl mx-auto mb-12 sm:mb-16 text-sm sm:text-base px-2">
-          Zora bila by Sandra & Dane is a family and life project of Sandra and Dane Tahirovic. 
-          The facility has been operating since 2011, and as we like to say, gastronomy is our life. 
-          A life that daily seeks a new performance and excellence, similar to that of a live concert.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-center">
-          <img
-            src="/images/about-1.png"
-            alt="Zora Bila dish"
-            className="w-full object-cover"
-            loading="lazy"
-          />
-          {/* SVG Pattern - decorative column */}
-          <div className="hidden md:flex items-center justify-center">
-            <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 289 543" className="max-w-[200px] opacity-30">
-              <path fill="none" className="stroke-gold" strokeWidth="1.5" strokeMiterlimit="10" d="M0 0l72.457 72.457L0 144.913l72.457 72.457L0 289.826l72.457 72.456L0 434.739l72.457 72.456-36.229 36.229M72.457 0L0 72.457l72.457 72.457L0 217.37l72.457 72.457L0 362.282l72.457 72.457L0 507.195l36.229 36.229m72.457 0l36.229-36.229-72.457-72.456 72.457-72.457-72.457-72.456 72.457-72.457-72.457-72.457 72.457-72.457L72.457 0m72.457 0L72.457 72.457l72.457 72.457-72.457 72.456 72.457 72.457-72.457 72.456 72.457 72.457-72.457 72.456 36.229 36.229m72.457-.001l36.229-36.229-72.457-72.456 72.457-72.457-72.457-72.456 72.457-72.457-72.457-72.457 72.457-72.457L144.914 0m72.457 0l-72.457 72.457 72.457 72.457-72.457 72.457 72.457 72.457-72.457 72.456 72.457 72.457-72.457 72.456 36.229 36.229" />
-            </svg>
+
+        {/* Asymmetric image grid */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-4 items-end">
+          <div
+            ref={imgLeftRef.ref}
+            className={`md:col-span-7 overflow-hidden transition-all duration-[1.2s] ease-[cubic-bezier(0.19,1,0.22,1)] ${
+              imgLeftRef.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"
+            }`}
+          >
+            <div className="overflow-hidden">
+              <img
+                src="/images/about-1.png"
+                alt="Zora Bila dish"
+                className="w-full object-cover hover:scale-[1.03] transition-transform duration-[1.4s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]"
+                loading="lazy"
+              />
+            </div>
           </div>
-          <img
-            src="/images/about-2.png"
-            alt="Zora Bila interior"
-            className="w-full object-cover"
-            loading="lazy"
-          />
+          <div
+            ref={imgRightRef.ref}
+            className={`md:col-span-5 md:pb-12 overflow-hidden transition-all duration-[1.2s] delay-200 ease-[cubic-bezier(0.19,1,0.22,1)] ${
+              imgRightRef.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"
+            }`}
+          >
+            <div className="overflow-hidden">
+              <img
+                src="/images/about-2.png"
+                alt="Zora Bila interior"
+                className="w-full object-cover hover:scale-[1.03] transition-transform duration-[1.4s] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]"
+                loading="lazy"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>
