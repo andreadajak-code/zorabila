@@ -1,8 +1,5 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import PageHero from "@/components/PageHero";
 import AdminBookings from "@/components/admin/AdminBookings";
 import AdminSettings from "@/components/admin/AdminSettings";
 import AdminLogin from "@/components/admin/AdminLogin";
@@ -43,44 +40,48 @@ const AdminPage = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
-      <PageHero title="Rezervacije Admin" backgroundImage="/images/about-hero.png" />
+      {/* Compact admin header */}
+      <div className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
+        <div className="max-w-5xl mx-auto px-3 sm:px-6 flex items-center justify-between h-12">
+          <span className="text-xs sm:text-sm font-semibold tracking-wider text-foreground/70 uppercase">
+            Zora Bila Admin
+          </span>
+          <button
+            onClick={handleLogout}
+            className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Logout</span>
+          </button>
+        </div>
+      </div>
 
-      <section className="py-12 md:py-20 px-4">
+      <section className="py-6 sm:py-10 px-3 sm:px-6">
         <div className="max-w-5xl mx-auto">
-          <div className="bg-card border border-border rounded-sm p-6 md:p-8">
+          <div className="bg-card border border-border rounded-sm p-3 sm:p-6 md:p-8">
             {/* Tabs */}
-            <div className="flex items-center justify-between border-b border-border pb-4 mb-6">
-              <div className="flex gap-6">
-                <button
-                  onClick={() => setActiveTab("bookings")}
-                  className={`flex items-center gap-2 text-sm font-medium tracking-wider transition-colors pb-1 ${
-                    activeTab === "bookings"
-                      ? "text-primary border-b-2 border-primary"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  <Calendar className="w-4 h-4" />
-                  Bookings
-                </button>
-                <button
-                  onClick={() => setActiveTab("settings")}
-                  className={`flex items-center gap-2 text-sm font-medium tracking-wider transition-colors pb-1 ${
-                    activeTab === "settings"
-                      ? "text-primary border-b-2 border-primary"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  <Settings className="w-4 h-4" />
-                  Settings
-                </button>
-              </div>
+            <div className="flex items-center gap-1 border-b border-border pb-3 mb-5">
               <button
-                onClick={handleLogout}
-                className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                onClick={() => setActiveTab("bookings")}
+                className={`flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium tracking-wider transition-colors px-3 py-2 rounded-t-sm ${
+                  activeTab === "bookings"
+                    ? "text-primary bg-primary/10 border-b-2 border-primary"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
               >
-                <LogOut className="w-3.5 h-3.5" />
-                Logout
+                <Calendar className="w-4 h-4" />
+                <span>Bookings</span>
+              </button>
+              <button
+                onClick={() => setActiveTab("settings")}
+                className={`flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium tracking-wider transition-colors px-3 py-2 rounded-t-sm ${
+                  activeTab === "settings"
+                    ? "text-primary bg-primary/10 border-b-2 border-primary"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Settings className="w-4 h-4" />
+                <span>Settings</span>
               </button>
             </div>
 
@@ -89,8 +90,6 @@ const AdminPage = () => {
           </div>
         </div>
       </section>
-
-      <Footer />
     </div>
   );
 };

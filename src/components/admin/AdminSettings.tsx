@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import AdminSchedule from "./settings/AdminSchedule";
@@ -10,12 +10,12 @@ import AdminWorkingHours from "./settings/AdminWorkingHours";
 
 type SettingsTab = "schedule" | "basic" | "advanced" | "notifications" | "hours";
 
-const tabs: { key: SettingsTab; label: string }[] = [
-  { key: "schedule", label: "Booking Schedule" },
-  { key: "basic", label: "Basic" },
-  { key: "advanced", label: "Advanced" },
-  { key: "notifications", label: "Notifications" },
-  { key: "hours", label: "Working Hours" },
+const tabs: { key: SettingsTab; label: string; shortLabel: string }[] = [
+  { key: "schedule", label: "Booking Schedule", shortLabel: "Schedule" },
+  { key: "basic", label: "Basic", shortLabel: "Basic" },
+  { key: "advanced", label: "Advanced", shortLabel: "Advanced" },
+  { key: "notifications", label: "Notifications", shortLabel: "Notifs" },
+  { key: "hours", label: "Working Hours", shortLabel: "Hours" },
 ];
 
 const AdminSettings = () => {
@@ -73,51 +73,37 @@ const AdminSettings = () => {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Sub-tabs */}
-      <div className="flex flex-wrap gap-1 border-b border-border pb-0">
+    <div className="space-y-5">
+      {/* Sub-tabs - horizontal scroll on mobile */}
+      <div className="flex gap-1 overflow-x-auto pb-1 -mx-1 px-1 border-b border-border">
         {tabs.map((tab) => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`px-4 py-2 text-xs font-semibold tracking-wider rounded-t-sm transition-colors ${
+            className={`shrink-0 px-3 sm:px-4 py-2 text-[10px] sm:text-xs font-semibold tracking-wider rounded-t-sm transition-colors whitespace-nowrap ${
               activeTab === tab.key
                 ? "bg-primary text-primary-foreground"
                 : "bg-secondary text-muted-foreground hover:text-foreground hover:bg-muted"
             }`}
           >
-            {tab.label}
+            <span className="sm:hidden">{tab.shortLabel}</span>
+            <span className="hidden sm:inline">{tab.label}</span>
           </button>
         ))}
       </div>
 
       {activeTab === "schedule" && <AdminSchedule />}
       {activeTab === "basic" && (
-        <AdminBasicSettings
-          getSetting={getSetting}
-          getSettingRaw={getSettingRaw}
-          saveMultiple={saveMultiple}
-        />
+        <AdminBasicSettings getSetting={getSetting} getSettingRaw={getSettingRaw} saveMultiple={saveMultiple} />
       )}
       {activeTab === "advanced" && (
-        <AdminAdvancedSettings
-          getSetting={getSetting}
-          getSettingRaw={getSettingRaw}
-          saveMultiple={saveMultiple}
-        />
+        <AdminAdvancedSettings getSetting={getSetting} getSettingRaw={getSettingRaw} saveMultiple={saveMultiple} />
       )}
       {activeTab === "notifications" && (
-        <AdminNotifications
-          getSetting={getSetting}
-          getSettingRaw={getSettingRaw}
-          saveMultiple={saveMultiple}
-        />
+        <AdminNotifications getSetting={getSetting} getSettingRaw={getSettingRaw} saveMultiple={saveMultiple} />
       )}
       {activeTab === "hours" && (
-        <AdminWorkingHours
-          getSettingRaw={getSettingRaw}
-          saveMultiple={saveMultiple}
-        />
+        <AdminWorkingHours getSettingRaw={getSettingRaw} saveMultiple={saveMultiple} />
       )}
     </div>
   );

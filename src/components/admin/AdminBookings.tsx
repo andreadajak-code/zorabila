@@ -66,8 +66,6 @@ const AdminBookings = () => {
   const sendStatusEmail = async (booking: any, newStatus: ReservationStatus) => {
     try {
       const adminEmail = getSetting("admin_notification_email", "");
-
-      // Determine which notification block to use
       const blockKey = newStatus === "confirmed" ? "notify_customer_confirmed" : "notify_customer_cancelled";
       const subjectKey = newStatus === "confirmed" ? "notify_customer_confirmed_subject" : "notify_customer_cancelled_subject";
       const bodyKey = newStatus === "confirmed" ? "notify_customer_confirmed_body" : "notify_customer_cancelled_body";
@@ -85,16 +83,10 @@ const AdminBookings = () => {
         updatedBooking
       );
 
-      // Send to customer
       await supabase.functions.invoke("send-email", {
-        body: {
-          to: booking.email,
-          subject,
-          body: body.replace(/\n/g, "<br>"),
-        },
+        body: { to: booking.email, subject, body: body.replace(/\n/g, "<br>") },
       });
 
-      // Also notify admin if configured
       if (adminEmail) {
         await supabase.functions.invoke("send-email", {
           body: {
@@ -139,7 +131,7 @@ const AdminBookings = () => {
 
   const formatDate = (dateStr: string) => {
     const d = new Date(dateStr);
-    return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   };
 
   const formatTime = (timeStr: string) => {
@@ -156,21 +148,21 @@ const AdminBookings = () => {
 
   return (
     <div>
-      {/* Filter Pills */}
-      <div className="flex flex-wrap gap-2 mb-6">
+      {/* Filter Pills - horizontal scroll on mobile */}
+      <div className="flex gap-2 mb-5 overflow-x-auto pb-1 -mx-1 px-1">
         {filters.map((f) => (
           <button
             key={f.key}
             onClick={() => setFilter(f.key)}
-            className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
+            className={`shrink-0 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
               filter === f.key
                 ? "bg-primary text-primary-foreground"
                 : "bg-secondary text-muted-foreground hover:text-foreground"
             }`}
           >
-            {f.label}{" "}
+            {f.label}
             <span
-              className={`ml-1 inline-flex items-center justify-center w-5 h-5 rounded-full text-xs ${
+              className={`ml-1.5 inline-flex items-center justify-center w-5 h-5 rounded-full text-[10px] ${
                 filter === f.key ? "bg-primary-foreground/20 text-primary-foreground" : "bg-muted text-muted-foreground"
               }`}
             >
@@ -181,46 +173,51 @@ const AdminBookings = () => {
       </div>
 
       {/* Booking Cards */}
-      <div className="space-y-4">
+      <div className="space-y-3">
         {filteredBookings.length === 0 && (
           <div className="text-center py-12 text-muted-foreground">No bookings found.</div>
         )}
         {filteredBookings.map((booking) => (
-          <div key={booking.id} className="border border-border rounded-sm p-5 space-y-3">
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <div className="flex items-center gap-3">
-                <h3 className="font-semibold text-foreground text-lg">{booking.name}</h3>
-                <span className="text-xs bg-secondary text-muted-foreground px-2 py-0.5 rounded-sm flex items-center gap-1">
-                  <Users className="w-3 h-3" />
-                  {booking.guests} {booking.guests === 1 ? "guest" : "guests"}
-                </span>
+          <div key={booking.id} className="border border-border rounded-sm p-3 sm:p-5 space-y-3">
+            {/* Header */}
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h3 className="font-semibold text-foreground text-base sm:text-lg truncate">{booking.name}</h3>
+                  <span className="text-[10px] sm:text-xs bg-secondary text-muted-foreground px-2 py-0.5 rounded-sm flex items-center gap-1 shrink-0">
+                    <Users className="w-3 h-3" />
+                    {booking.guests}
+                  </span>
+                </div>
               </div>
-              <span className={`text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-sm ${statusColors[booking.status]}`}>
+              <span className={`text-[10px] sm:text-xs font-bold uppercase tracking-widest px-2 sm:px-3 py-1 rounded-sm shrink-0 ${statusColors[booking.status]}`}>
                 {booking.status}
               </span>
             </div>
 
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+            {/* Details - stack on mobile */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-x-6 sm:gap-y-2 text-xs sm:text-sm text-muted-foreground">
               <span className="flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-destructive" />
+                <Calendar className="w-3.5 h-3.5 text-destructive shrink-0" />
                 {formatDate(booking.date)}
               </span>
               <span className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5" />
+                <Clock className="w-3.5 h-3.5 shrink-0" />
                 {formatTime(booking.time)}
               </span>
-              <span className="flex items-center gap-1.5">
-                <Mail className="w-3.5 h-3.5" />
-                {booking.email}
+              <span className="flex items-center gap-1.5 truncate">
+                <Mail className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">{booking.email}</span>
               </span>
               {booking.phone && (
                 <span className="flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5" />
+                  <Phone className="w-3.5 h-3.5 shrink-0" />
                   {booking.phone}
                 </span>
               )}
             </div>
 
+            {/* Actions */}
             <div className="flex flex-wrap gap-2 pt-1">
               {booking.status !== "confirmed" && (
                 <button
