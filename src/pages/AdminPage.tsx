@@ -3,13 +3,18 @@ import { supabase } from "@/integrations/supabase/client";
 import AdminBookings from "@/components/admin/AdminBookings";
 import AdminSettings from "@/components/admin/AdminSettings";
 import AdminLogin from "@/components/admin/AdminLogin";
+import AddToHomeScreenPrompt from "@/components/admin/AddToHomeScreenPrompt";
 import { Calendar, Settings, LogOut } from "lucide-react";
+import { useRealtimeNotifications } from "@/hooks/useRealtimeNotifications";
 import type { Session } from "@supabase/supabase-js";
 
 const AdminPage = () => {
   const [activeTab, setActiveTab] = useState<"bookings" | "settings">("bookings");
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+
+  // Realtime notifications for new reservations
+  useRealtimeNotifications();
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -40,7 +45,7 @@ const AdminPage = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Compact admin header */}
+      <AddToHomeScreenPrompt />
       <div className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
         <div className="max-w-5xl mx-auto px-3 sm:px-6 flex items-center justify-between h-12">
           <span className="text-xs sm:text-sm font-semibold tracking-wider text-foreground/70 uppercase">
