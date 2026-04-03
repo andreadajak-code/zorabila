@@ -7,7 +7,7 @@ import { toast } from "sonner";
 const ALL_DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 interface EditingRule {
-  id: string | null; // null = new rule
+  id: string | null;
   days: string[];
   start_time: string;
   end_time: string;
@@ -108,10 +108,10 @@ const AdminSchedule = () => {
   };
 
   const inputClass =
-    "bg-input border border-border text-foreground text-sm px-3 py-2 rounded-sm focus:outline-none focus:ring-1 focus:ring-primary";
+    "bg-input border border-border text-foreground text-sm px-3 py-2 rounded-sm focus:outline-none focus:ring-1 focus:ring-primary w-full";
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       {/* SCHEDULE RULES */}
       <div>
         <h3 className="text-primary font-bold tracking-widest uppercase text-sm mb-1">Schedule</h3>
@@ -123,36 +123,40 @@ const AdminSchedule = () => {
           {scheduleRules.map((rule) => (
             <div
               key={rule.id}
-              className="flex flex-wrap items-center gap-3 bg-secondary/50 border border-border rounded-sm px-4 py-3"
+              className="bg-secondary/50 border border-border rounded-sm px-3 sm:px-4 py-3"
             >
-              <Calendar className="w-4 h-4 text-destructive shrink-0" />
-              <span className="text-sm text-foreground font-medium">
-                {(rule.days as string[]).join(", ")}
-              </span>
-              <span className="text-muted-foreground text-sm">●</span>
-              <span className="text-sm text-muted-foreground">
-                {rule.start_time?.slice(0, 5)} – {rule.end_time?.slice(0, 5)}
-              </span>
-              <div className="ml-auto flex gap-2">
-                <button
-                  onClick={() =>
-                    setEditing({
-                      id: rule.id,
-                      days: rule.days as string[],
-                      start_time: rule.start_time?.slice(0, 5) || "12:00",
-                      end_time: rule.end_time?.slice(0, 5) || "22:00",
-                    })
-                  }
-                  className="text-primary hover:text-primary/80 transition-colors text-xs font-medium"
-                >
-                  Edit
-                </button>
-                <button
-                  onClick={() => deleteRule.mutate(rule.id)}
-                  className="text-destructive hover:text-destructive/80 transition-colors"
-                >
-                  <X className="w-4 h-4" />
-                </button>
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-center gap-2 flex-wrap min-w-0">
+                  <Calendar className="w-4 h-4 text-destructive shrink-0" />
+                  <span className="text-sm text-foreground font-medium">
+                    {(rule.days as string[]).join(", ")}
+                  </span>
+                  <span className="text-muted-foreground text-sm hidden sm:inline">●</span>
+                  <span className="text-xs sm:text-sm text-muted-foreground">
+                    {rule.start_time?.slice(0, 5)} – {rule.end_time?.slice(0, 5)}
+                  </span>
+                </div>
+                <div className="flex gap-2 shrink-0">
+                  <button
+                    onClick={() =>
+                      setEditing({
+                        id: rule.id,
+                        days: rule.days as string[],
+                        start_time: rule.start_time?.slice(0, 5) || "12:00",
+                        end_time: rule.end_time?.slice(0, 5) || "22:00",
+                      })
+                    }
+                    className="text-primary hover:text-primary/80 transition-colors text-xs font-medium"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    onClick={() => deleteRule.mutate(rule.id)}
+                    className="text-destructive hover:text-destructive/80 transition-colors"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
           ))}
@@ -160,7 +164,7 @@ const AdminSchedule = () => {
 
         {/* Editing / Adding form */}
         {editing && (
-          <div className="border border-primary/30 bg-primary/5 rounded-sm p-4 mb-4 space-y-4">
+          <div className="border border-primary/30 bg-primary/5 rounded-sm p-3 sm:p-4 mb-4 space-y-4">
             <h4 className="text-sm font-semibold text-foreground">
               {editing.id ? "Edit Schedule Rule" : "New Schedule Rule"}
             </h4>
@@ -168,7 +172,7 @@ const AdminSchedule = () => {
             {/* Day selector */}
             <div>
               <label className="text-xs font-medium text-muted-foreground mb-2 block">Days</label>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-4 sm:flex sm:flex-wrap gap-2">
                 {ALL_DAYS.map((day) => (
                   <button
                     key={day}
@@ -186,22 +190,21 @@ const AdminSchedule = () => {
             </div>
 
             {/* Time pickers */}
-            <div className="flex items-center gap-3">
+            <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-medium text-muted-foreground mb-1 block">Start Time</label>
+                <label className="text-xs font-medium text-muted-foreground mb-1 block">Start</label>
                 <input
                   type="time"
-                  className={inputClass + " w-32"}
+                  className={inputClass}
                   value={editing.start_time}
                   onChange={(e) => setEditing({ ...editing, start_time: e.target.value })}
                 />
               </div>
-              <span className="text-muted-foreground mt-5">–</span>
               <div>
-                <label className="text-xs font-medium text-muted-foreground mb-1 block">End Time</label>
+                <label className="text-xs font-medium text-muted-foreground mb-1 block">End</label>
                 <input
                   type="time"
-                  className={inputClass + " w-32"}
+                  className={inputClass}
                   value={editing.end_time}
                   onChange={(e) => setEditing({ ...editing, end_time: e.target.value })}
                 />
@@ -216,7 +219,7 @@ const AdminSchedule = () => {
                 className="flex items-center gap-1.5 px-4 py-2 bg-primary text-primary-foreground text-xs font-semibold rounded-sm hover:bg-primary/90 transition-colors disabled:opacity-50"
               >
                 <Check className="w-3.5 h-3.5" />
-                {saveRule.isPending ? "Saving..." : "Save Rule"}
+                {saveRule.isPending ? "Saving..." : "Save"}
               </button>
               <button
                 onClick={() => setEditing(null)}
@@ -231,7 +234,7 @@ const AdminSchedule = () => {
         {!editing && (
           <button
             onClick={() => setEditing({ id: null, days: ["Mon", "Tue", "Wed", "Thu", "Fri"], start_time: "12:00", end_time: "22:00" })}
-            className="flex items-center gap-2 px-4 py-2 bg-secondary text-foreground text-xs font-medium rounded-sm hover:bg-muted transition-colors border border-border"
+            className="flex items-center gap-2 px-4 py-2 bg-secondary text-foreground text-xs font-medium rounded-sm hover:bg-muted transition-colors border border-border w-full sm:w-auto justify-center sm:justify-start"
           >
             <Plus className="w-3.5 h-3.5" />
             Add new scheduling rule
@@ -240,7 +243,7 @@ const AdminSchedule = () => {
       </div>
 
       {/* EXCEPTIONS */}
-      <div className="border-t border-border pt-8">
+      <div className="border-t border-border pt-6">
         <h3 className="text-primary font-bold tracking-widest uppercase text-sm mb-1">Exceptions</h3>
         <p className="text-muted-foreground text-xs mb-4">
           Define special opening hours for holidays, events or other needs. Leave the time empty if you're closed all day.
@@ -250,47 +253,55 @@ const AdminSchedule = () => {
           {exceptions.map((exc) => (
             <div
               key={exc.id}
-              className="flex flex-wrap items-center gap-3 bg-secondary/50 border border-border rounded-sm px-4 py-3"
+              className="bg-secondary/50 border border-border rounded-sm p-3 space-y-2"
             >
-              <input
-                type="date"
-                className={inputClass + " w-40"}
-                value={exc.exception_date}
-                onChange={(e) => updateException.mutate({ id: exc.id, field: "exception_date", value: e.target.value })}
-              />
-              <input
-                type="time"
-                className={inputClass + " w-28"}
-                value={exc.start_time?.slice(0, 5) || ""}
-                onChange={(e) => updateException.mutate({ id: exc.id, field: "start_time", value: e.target.value })}
-              />
-              <span className="text-muted-foreground">–</span>
-              <input
-                type="time"
-                className={inputClass + " w-28"}
-                value={exc.end_time?.slice(0, 5) || ""}
-                onChange={(e) => updateException.mutate({ id: exc.id, field: "end_time", value: e.target.value })}
-              />
+              {/* Date row */}
+              <div className="flex items-center justify-between gap-2">
+                <input
+                  type="date"
+                  className={inputClass + " max-w-[160px]"}
+                  value={exc.exception_date}
+                  onChange={(e) => updateException.mutate({ id: exc.id, field: "exception_date", value: e.target.value })}
+                />
+                <button
+                  onClick={() => deleteException.mutate(exc.id)}
+                  className="text-destructive hover:text-destructive/80 shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              {/* Time row */}
+              <div className="grid grid-cols-2 gap-2">
+                <input
+                  type="time"
+                  className={inputClass}
+                  placeholder="Start"
+                  value={exc.start_time?.slice(0, 5) || ""}
+                  onChange={(e) => updateException.mutate({ id: exc.id, field: "start_time", value: e.target.value })}
+                />
+                <input
+                  type="time"
+                  className={inputClass}
+                  placeholder="End"
+                  value={exc.end_time?.slice(0, 5) || ""}
+                  onChange={(e) => updateException.mutate({ id: exc.id, field: "end_time", value: e.target.value })}
+                />
+              </div>
+              {/* Note */}
               <input
                 type="text"
                 placeholder="Note (optional)"
-                className={inputClass + " flex-1 min-w-[120px]"}
+                className={inputClass}
                 value={exc.note || ""}
                 onChange={(e) => updateException.mutate({ id: exc.id, field: "note", value: e.target.value })}
               />
-              <button
-                onClick={() => deleteException.mutate(exc.id)}
-                className="text-destructive hover:text-destructive/80 ml-auto"
-              >
-                <X className="w-4 h-4" />
-              </button>
             </div>
           ))}
         </div>
 
         <button
           onClick={() => addException.mutate()}
-          className="flex items-center gap-2 px-4 py-2 bg-secondary text-foreground text-xs font-medium rounded-sm hover:bg-muted transition-colors border border-border"
+          className="flex items-center gap-2 px-4 py-2 bg-secondary text-foreground text-xs font-medium rounded-sm hover:bg-muted transition-colors border border-border w-full sm:w-auto justify-center sm:justify-start"
         >
           <Plus className="w-3.5 h-3.5" />
           Add exception

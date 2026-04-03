@@ -17,30 +17,10 @@ interface NotificationBlock {
 }
 
 const BLOCKS: NotificationBlock[] = [
-  {
-    enableKey: "notify_admin_new_reservation",
-    subjectKey: "notify_admin_new_subject",
-    bodyKey: "notify_admin_new_body",
-    title: "New Reservation (Admin)",
-  },
-  {
-    enableKey: "notify_customer_new",
-    subjectKey: "notify_customer_new_subject",
-    bodyKey: "notify_customer_new_body",
-    title: "New Reservation (Customer)",
-  },
-  {
-    enableKey: "notify_customer_confirmed",
-    subjectKey: "notify_customer_confirmed_subject",
-    bodyKey: "notify_customer_confirmed_body",
-    title: "Reservation Confirmed (Customer)",
-  },
-  {
-    enableKey: "notify_customer_cancelled",
-    subjectKey: "notify_customer_cancelled_subject",
-    bodyKey: "notify_customer_cancelled_body",
-    title: "Reservation Cancelled (Customer)",
-  },
+  { enableKey: "notify_admin_new_reservation", subjectKey: "notify_admin_new_subject", bodyKey: "notify_admin_new_body", title: "New Reservation (Admin)" },
+  { enableKey: "notify_customer_new", subjectKey: "notify_customer_new_subject", bodyKey: "notify_customer_new_body", title: "New Reservation (Customer)" },
+  { enableKey: "notify_customer_confirmed", subjectKey: "notify_customer_confirmed_subject", bodyKey: "notify_customer_confirmed_body", title: "Confirmed (Customer)" },
+  { enableKey: "notify_customer_cancelled", subjectKey: "notify_customer_cancelled_subject", bodyKey: "notify_customer_cancelled_body", title: "Cancelled (Customer)" },
 ];
 
 const AdminNotifications = ({ getSetting, getSettingRaw, saveMultiple }: Props) => {
@@ -77,21 +57,21 @@ const AdminNotifications = ({ getSetting, getSettingRaw, saveMultiple }: Props) 
   };
 
   const inputClass =
-    "bg-input border border-border text-foreground text-sm px-3 py-2 rounded-sm focus:outline-none focus:ring-1 focus:ring-primary";
+    "bg-input border border-border text-foreground text-sm px-3 py-2 rounded-sm focus:outline-none focus:ring-1 focus:ring-primary w-full";
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <h3 className="text-primary font-bold tracking-widest uppercase text-sm">Notification Settings</h3>
 
       {/* Available Placeholders */}
-      <div className="bg-secondary/50 border border-border rounded-sm p-4">
+      <div className="bg-secondary/50 border border-border rounded-sm p-3">
         <div className="flex items-center gap-2 mb-2">
-          <Info className="w-4 h-4 text-primary" />
-          <span className="text-xs font-semibold text-foreground">Available Placeholders:</span>
+          <Info className="w-4 h-4 text-primary shrink-0" />
+          <span className="text-xs font-semibold text-foreground">Placeholders:</span>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {PLACEHOLDERS.map((p) => (
-            <span key={p} className="text-xs bg-muted text-muted-foreground px-2 py-1 rounded-sm font-mono">
+            <span key={p} className="text-[10px] sm:text-xs bg-muted text-muted-foreground px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-sm font-mono">
               {p}
             </span>
           ))}
@@ -99,14 +79,12 @@ const AdminNotifications = ({ getSetting, getSettingRaw, saveMultiple }: Props) 
       </div>
 
       {/* Admin email */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/50 pb-4">
-        <div>
-          <div className="text-foreground font-semibold text-sm">Admin Notification Email</div>
-          <div className="text-muted-foreground text-xs mt-0.5">Where admin notifications are sent. Leave empty to disable.</div>
-        </div>
+      <div className="space-y-2 border-b border-border/50 pb-4">
+        <div className="text-foreground font-semibold text-sm">Admin Notification Email</div>
+        <div className="text-muted-foreground text-xs">Where admin notifications are sent.</div>
         <input
           type="email"
-          className={inputClass + " w-full sm:w-72"}
+          className={inputClass}
           value={adminEmail}
           onChange={(e) => setAdminEmail(e.target.value)}
           placeholder="admin@example.com"
@@ -115,58 +93,52 @@ const AdminNotifications = ({ getSetting, getSettingRaw, saveMultiple }: Props) 
 
       {/* Notification blocks */}
       {BLOCKS.map((block) => (
-        <div key={block.enableKey} className="border-t border-border pt-6 space-y-4">
-          <h4 className="text-foreground font-bold text-sm">{block.title}</h4>
-
-          {/* Toggle */}
+        <div key={block.enableKey} className="border-t border-border pt-5 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-foreground">Send Notification</span>
+            <h4 className="text-foreground font-bold text-sm">{block.title}</h4>
             <button
               onClick={() => updateValue(block.enableKey, !values[block.enableKey])}
-              className={`w-12 h-6 rounded-full transition-colors relative ${
+              className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${
                 values[block.enableKey] ? "bg-primary" : "bg-muted"
               }`}
             >
               <span
                 className={`absolute top-0.5 w-5 h-5 rounded-full bg-foreground transition-transform ${
-                  values[block.enableKey] ? "left-6" : "left-0.5"
+                  values[block.enableKey] ? "left-[22px]" : "left-0.5"
                 }`}
               />
             </button>
           </div>
 
           {values[block.enableKey] && (
-            <>
-              {/* Subject */}
+            <div className="space-y-3">
               <div>
                 <label className="text-xs font-medium text-muted-foreground mb-1 block">Subject</label>
                 <input
                   type="text"
-                  className={inputClass + " w-full sm:w-96"}
+                  className={inputClass}
                   value={values[block.subjectKey] || ""}
                   onChange={(e) => updateValue(block.subjectKey, e.target.value)}
                 />
               </div>
-
-              {/* Body */}
               <div>
                 <label className="text-xs font-medium text-muted-foreground mb-1 block">Email Body</label>
                 <textarea
-                  className={inputClass + " w-full min-h-[120px]"}
+                  className={inputClass + " min-h-[100px]"}
                   value={values[block.bodyKey] || ""}
                   onChange={(e) => updateValue(block.bodyKey, e.target.value)}
                 />
               </div>
-            </>
+            </div>
           )}
         </div>
       ))}
 
-      <div className="border-t border-border pt-6">
+      <div className="border-t border-border pt-5">
         <button
           onClick={handleSave}
           disabled={saving}
-          className="px-6 py-2.5 bg-primary text-primary-foreground text-sm font-semibold tracking-wider rounded-sm hover:bg-primary/90 transition-colors disabled:opacity-50"
+          className="w-full sm:w-auto px-6 py-2.5 bg-primary text-primary-foreground text-sm font-semibold tracking-wider rounded-sm hover:bg-primary/90 transition-colors disabled:opacity-50"
         >
           {saving ? "Saving..." : "Save Changes"}
         </button>
