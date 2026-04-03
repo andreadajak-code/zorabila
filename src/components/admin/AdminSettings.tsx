@@ -6,14 +6,16 @@ import AdminSchedule from "./settings/AdminSchedule";
 import AdminBasicSettings from "./settings/AdminBasicSettings";
 import AdminAdvancedSettings from "./settings/AdminAdvancedSettings";
 import AdminNotifications from "./settings/AdminNotifications";
+import AdminWorkingHours from "./settings/AdminWorkingHours";
 
-type SettingsTab = "schedule" | "basic" | "advanced" | "notifications";
+type SettingsTab = "schedule" | "basic" | "advanced" | "notifications" | "hours";
 
 const tabs: { key: SettingsTab; label: string }[] = [
   { key: "schedule", label: "Booking Schedule" },
   { key: "basic", label: "Basic" },
   { key: "advanced", label: "Advanced" },
   { key: "notifications", label: "Notifications" },
+  { key: "hours", label: "Working Hours" },
 ];
 
 const AdminSettings = () => {
@@ -107,6 +109,12 @@ const AdminSettings = () => {
       {activeTab === "notifications" && (
         <AdminNotifications
           getSetting={getSetting}
+          getSettingRaw={getSettingRaw}
+          saveMultiple={saveMultiple}
+        />
+      )}
+      {activeTab === "hours" && (
+        <AdminWorkingHours
           getSettingRaw={getSettingRaw}
           saveMultiple={saveMultiple}
         />

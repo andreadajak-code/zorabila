@@ -4,12 +4,14 @@ import DecorSvg from "@/components/DecorSvg";
 import Footer from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { useWorkingHours } from "@/hooks/useWorkingHours";
 
 const ContactPage = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
+  const { data: workingHours } = useWorkingHours();
 
   const handleSubmit = async () => {
     if (!name || !email || !message) {
@@ -130,10 +132,13 @@ const ContactPage = () => {
                 Working Hours:
               </h3>
               <div className="text-foreground/60 font-light text-sm leading-relaxed space-y-2">
-                <p className="uppercase tracking-wider">Tue – Sat</p>
-                <p>13:00 – 24:00</p>
-                <p className="uppercase tracking-wider mt-4">Sun</p>
-                <p>13:00 – 17:00</p>
+                {workingHours?.map((entry, i) => (
+                  <div key={i}>
+                    <p className="uppercase tracking-wider">{entry.days}</p>
+                    <p>{entry.hours}</p>
+                    {i < workingHours.length - 1 && <div className="mt-4" />}
+                  </div>
+                ))}
               </div>
             </div>
           </div>
