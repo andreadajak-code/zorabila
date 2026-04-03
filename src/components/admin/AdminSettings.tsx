@@ -6,8 +6,9 @@ import AdminSchedule from "./settings/AdminSchedule";
 import AdminBasicSettings from "./settings/AdminBasicSettings";
 import AdminAdvancedSettings from "./settings/AdminAdvancedSettings";
 import AdminNotifications from "./settings/AdminNotifications";
+import AdminWorkingHours from "./settings/AdminWorkingHours";
 
-type SettingsTab = "schedule" | "basic" | "advanced" | "notifications";
+type SettingsTab = "schedule" | "basic" | "advanced" | "notifications" | "hours";
 
 const tabs: { key: SettingsTab; label: string }[] = [
   { key: "schedule", label: "Booking Schedule" },
