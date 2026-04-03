@@ -15,6 +15,7 @@ const tabs: { key: SettingsTab; label: string }[] = [
   { key: "basic", label: "Basic" },
   { key: "advanced", label: "Advanced" },
   { key: "notifications", label: "Notifications" },
+  { key: "hours", label: "Working Hours" },
 ];
 
 const AdminSettings = () => {
