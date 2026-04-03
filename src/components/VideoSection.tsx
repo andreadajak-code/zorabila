@@ -52,10 +52,7 @@ const VideoSection = () => {
       }}
     >
       <div className="absolute inset-0 bg-black/40" />
-      <div className="relative z-10 text-center">
-        <p className="font-cursive text-gold text-2xl sm:text-3xl mb-8">
-          Let's get social...
-        </p>
+      <div className="relative z-10">
         <div className="flex items-center gap-6">
           {SOCIAL_LINKS.map((link) => (
             <a
@@ -64,7 +61,7 @@ const VideoSection = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={link.label}
-              className="w-14 h-14 rounded-full border border-gold/50 flex items-center justify-center text-gold hover:border-gold hover:bg-gold/10 transition-all"
+              className="w-14 h-14 rounded-full border-2 border-gold/60 flex items-center justify-center text-gold hover:border-gold hover:bg-gold/10 transition-all"
             >
               {link.icon}
             </a>
