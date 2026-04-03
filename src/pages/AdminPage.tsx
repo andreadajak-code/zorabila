@@ -17,6 +17,9 @@ const AdminPage = () => {
   // Realtime notifications for new reservations
   useRealtimeNotifications();
 
+  // Register push subscription for background notifications
+  usePushSubscription();
+
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
