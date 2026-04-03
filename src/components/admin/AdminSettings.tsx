@@ -113,6 +113,12 @@ const AdminSettings = () => {
           saveMultiple={saveMultiple}
         />
       )}
+      {activeTab === "hours" && (
+        <AdminWorkingHours
+          getSettingRaw={getSettingRaw}
+          saveMultiple={saveMultiple}
+        />
+      )}
     </div>
   );
 };
