@@ -36,8 +36,17 @@ const ReservationsPage = () => {
       if (error) throw error;
       setSubmitted(true);
 
-      // Send notification emails (don't block on failure)
+      // Send notifications (don't block on failure)
       try {
+        // Push notification to admin
+        supabase.functions.invoke("send-push-notification", {
+          body: {
+            title: "New Reservation",
+            body: `${name} — ${partySize} guest(s) on ${date} at ${selectedTime}`,
+            tag: `reservation-new`,
+          },
+        }).catch(() => {});
+
         // Email to restaurant
         await supabase.functions.invoke("send-email", {
           body: {
