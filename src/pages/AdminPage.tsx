@@ -3,7 +3,9 @@ import { supabase } from "@/integrations/supabase/client";
 import AdminBookings from "@/components/admin/AdminBookings";
 import AdminSettings from "@/components/admin/AdminSettings";
 import AdminLogin from "@/components/admin/AdminLogin";
+import AddToHomeScreenPrompt from "@/components/admin/AddToHomeScreenPrompt";
 import { Calendar, Settings, LogOut } from "lucide-react";
+import { useRealtimeNotifications } from "@/hooks/useRealtimeNotifications";
 import type { Session } from "@supabase/supabase-js";
 
 const AdminPage = () => {
