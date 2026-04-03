@@ -45,7 +45,7 @@ const AdminPage = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Compact admin header */}
+      <AddToHomeScreenPrompt />
       <div className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
         <div className="max-w-5xl mx-auto px-3 sm:px-6 flex items-center justify-between h-12">
           <span className="text-xs sm:text-sm font-semibold tracking-wider text-foreground/70 uppercase">
