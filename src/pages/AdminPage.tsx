@@ -2,15 +2,16 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import AdminBookings from "@/components/admin/AdminBookings";
 import AdminSettings from "@/components/admin/AdminSettings";
+import AdminCalendar from "@/components/admin/AdminCalendar";
 import AdminLogin from "@/components/admin/AdminLogin";
 import AddToHomeScreenPrompt from "@/components/admin/AddToHomeScreenPrompt";
-import { Calendar, Settings, LogOut } from "lucide-react";
+import { Calendar, CalendarDays, Settings, LogOut } from "lucide-react";
 import { useRealtimeNotifications } from "@/hooks/useRealtimeNotifications";
 import { usePushSubscription } from "@/hooks/usePushSubscription";
 import type { Session } from "@supabase/supabase-js";
 
 const AdminPage = () => {
-  const [activeTab, setActiveTab] = useState<"bookings" | "settings">("bookings");
+  const [activeTab, setActiveTab] = useState<"bookings" | "calendar" | "settings">("bookings");
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -92,9 +93,21 @@ const AdminPage = () => {
                 <Settings className="w-4 h-4" />
                 <span>Settings</span>
               </button>
+              <button
+                onClick={() => setActiveTab("calendar")}
+                className={`flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium tracking-wider transition-colors px-3 py-2 rounded-t-sm ${
+                  activeTab === "calendar"
+                    ? "text-primary bg-primary/10 border-b-2 border-primary"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <CalendarDays className="w-4 h-4" />
+                <span>Calendar</span>
+              </button>
             </div>
 
             {activeTab === "bookings" && <AdminBookings />}
+            {activeTab === "calendar" && <AdminCalendar />}
             {activeTab === "settings" && <AdminSettings />}
           </div>
         </div>
