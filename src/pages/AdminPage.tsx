@@ -93,9 +93,21 @@ const AdminPage = () => {
                 <Settings className="w-4 h-4" />
                 <span>Settings</span>
               </button>
+              <button
+                onClick={() => setActiveTab("calendar")}
+                className={`flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium tracking-wider transition-colors px-3 py-2 rounded-t-sm ${
+                  activeTab === "calendar"
+                    ? "text-primary bg-primary/10 border-b-2 border-primary"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <CalendarDays className="w-4 h-4" />
+                <span>Calendar</span>
+              </button>
             </div>
 
             {activeTab === "bookings" && <AdminBookings />}
+            {activeTab === "calendar" && <AdminCalendar />}
             {activeTab === "settings" && <AdminSettings />}
           </div>
         </div>
