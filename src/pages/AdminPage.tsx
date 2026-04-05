@@ -11,7 +11,7 @@ import { usePushSubscription } from "@/hooks/usePushSubscription";
 import type { Session } from "@supabase/supabase-js";
 
 const AdminPage = () => {
-  const [activeTab, setActiveTab] = useState<"bookings" | "settings">("bookings");
+  const [activeTab, setActiveTab] = useState<"bookings" | "calendar" | "settings">("bookings");
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
 
