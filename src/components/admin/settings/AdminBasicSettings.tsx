@@ -21,6 +21,7 @@ const AdminBasicSettings = ({ getSetting, getSettingRaw, saveMultiple }: Props) 
     setMaxParty(Number(getSettingRaw("max_party_size", 20)));
     setDefaultStatus(getSetting("default_reservation_status", "pending"));
     setSuccessMessage(getSetting("success_message", "Your reservation has been received! We will confirm it shortly."));
+    setWhatsappPhone(getSetting("whatsapp_phone", "+385 99 292 0919"));
   }, [getSetting, getSettingRaw]);
 
   const handleSave = async () => {
