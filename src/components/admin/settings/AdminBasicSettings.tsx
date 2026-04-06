@@ -12,6 +12,7 @@ const AdminBasicSettings = ({ getSetting, getSettingRaw, saveMultiple }: Props) 
   const [maxParty, setMaxParty] = useState(20);
   const [defaultStatus, setDefaultStatus] = useState("pending");
   const [successMessage, setSuccessMessage] = useState("");
+  const [whatsappPhone, setWhatsappPhone] = useState("+385 99 292 0919");
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -20,6 +21,7 @@ const AdminBasicSettings = ({ getSetting, getSettingRaw, saveMultiple }: Props) 
     setMaxParty(Number(getSettingRaw("max_party_size", 20)));
     setDefaultStatus(getSetting("default_reservation_status", "pending"));
     setSuccessMessage(getSetting("success_message", "Your reservation has been received! We will confirm it shortly."));
+    setWhatsappPhone(getSetting("whatsapp_phone", "+385 99 292 0919"));
   }, [getSetting, getSettingRaw]);
 
   const handleSave = async () => {
@@ -31,6 +33,7 @@ const AdminBasicSettings = ({ getSetting, getSettingRaw, saveMultiple }: Props) 
         max_party_size: maxParty,
         default_reservation_status: defaultStatus,
         success_message: successMessage,
+        whatsapp_phone: whatsappPhone,
       });
     } finally {
       setSaving(false);
@@ -74,6 +77,16 @@ const AdminBasicSettings = ({ getSetting, getSettingRaw, saveMultiple }: Props) 
           className={inputClass + " w-full sm:w-96 min-h-[80px]"}
           value={successMessage}
           onChange={(e) => setSuccessMessage(e.target.value)}
+        />
+      </SettingRow>
+
+      <SettingRow label="WhatsApp Phone Number" desc="Phone number for the floating WhatsApp button on the website.">
+        <input
+          type="text"
+          className={selectClass}
+          value={whatsappPhone}
+          onChange={(e) => setWhatsappPhone(e.target.value)}
+          placeholder="+385 99 292 0919"
         />
       </SettingRow>
 
