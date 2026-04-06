@@ -80,6 +80,16 @@ const AdminBasicSettings = ({ getSetting, getSettingRaw, saveMultiple }: Props) 
         />
       </SettingRow>
 
+      <SettingRow label="WhatsApp Phone Number" desc="Phone number for the floating WhatsApp button on the website.">
+        <input
+          type="text"
+          className={selectClass}
+          value={whatsappPhone}
+          onChange={(e) => setWhatsappPhone(e.target.value)}
+          placeholder="+385 99 292 0919"
+        />
+      </SettingRow>
+
       <div className="border-t border-border pt-6">
         <button
           onClick={handleSave}
