@@ -12,6 +12,7 @@ const AdminBasicSettings = ({ getSetting, getSettingRaw, saveMultiple }: Props) 
   const [maxParty, setMaxParty] = useState(20);
   const [defaultStatus, setDefaultStatus] = useState("pending");
   const [successMessage, setSuccessMessage] = useState("");
+  const [whatsappPhone, setWhatsappPhone] = useState("+385 99 292 0919");
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
