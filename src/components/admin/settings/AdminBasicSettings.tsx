@@ -33,6 +33,7 @@ const AdminBasicSettings = ({ getSetting, getSettingRaw, saveMultiple }: Props) 
         max_party_size: maxParty,
         default_reservation_status: defaultStatus,
         success_message: successMessage,
+        whatsapp_phone: whatsappPhone,
       });
     } finally {
       setSaving(false);
