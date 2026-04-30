@@ -98,14 +98,19 @@ const HeroSlider = () => {
             </motion.p>
 
             {slide.showLogo && (
-              <motion.img
-                src="/images/zora-bila-logo.svg"
-                alt="Zora Bila"
-                className="w-44 sm:w-60 md:w-72"
+              <motion.span
+                className="logo-shine logo-shine-hover inline-block"
+                style={{ ["--logo-mask" as string]: "url(/images/zora-bila-logo.svg)" }}
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 0.45, ease: [0.19, 1, 0.22, 1] }}
-              />
+              >
+                <img
+                  src="/images/zora-bila-logo.svg"
+                  alt="Zora Bila"
+                  className="w-44 sm:w-60 md:w-72 block"
+                />
+              </motion.span>
             )}
 
             {slide.title && (
