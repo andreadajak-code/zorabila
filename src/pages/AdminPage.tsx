@@ -11,10 +11,22 @@ import { useRealtimeNotifications } from "@/hooks/useRealtimeNotifications";
 import { usePushSubscription } from "@/hooks/usePushSubscription";
 import type { Session } from "@supabase/supabase-js";
 
+// Detect installed PWA (standalone display mode)
+const isStandalone = () => {
+  if (typeof window === "undefined") return false;
+  return (
+    window.matchMedia?.("(display-mode: standalone)").matches ||
+    // iOS Safari
+    (window.navigator as any).standalone === true
+  );
+};
+
 const AdminPage = () => {
   const [activeTab, setActiveTab] = useState<"bookings" | "calendar" | "settings">("bookings");
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  // Hold the splash longer when launched from the home screen icon so the shine animation is visible
+  const [splashHold, setSplashHold] = useState(isStandalone());
 
   // Realtime notifications for new reservations
   useRealtimeNotifications();
@@ -36,13 +48,20 @@ const AdminPage = () => {
     return () => subscription.unsubscribe();
   }, []);
 
+  // Minimum splash duration when launched as an installed app (~1.6s for one full shine sweep)
+  useEffect(() => {
+    if (!splashHold) return;
+    const t = setTimeout(() => setSplashHold(false), 1600);
+    return () => clearTimeout(t);
+  }, [splashHold]);
+
   const handleLogout = async () => {
     await supabase.auth.signOut();
     setSession(null);
   };
 
-  if (loading) {
-    return <LoadingScreen label="Loading" />;
+  if (loading || splashHold) {
+    return <LoadingScreen label="Zora Bila" />;
   }
 
   if (!session) {
