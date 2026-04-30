@@ -5,6 +5,7 @@ import AdminSettings from "@/components/admin/AdminSettings";
 import AdminCalendar from "@/components/admin/AdminCalendar";
 import AdminLogin from "@/components/admin/AdminLogin";
 import AddToHomeScreenPrompt from "@/components/admin/AddToHomeScreenPrompt";
+import LoadingScreen from "@/components/LoadingScreen";
 import { Calendar, CalendarDays, Settings, LogOut } from "lucide-react";
 import { useRealtimeNotifications } from "@/hooks/useRealtimeNotifications";
 import { usePushSubscription } from "@/hooks/usePushSubscription";
@@ -41,7 +42,7 @@ const AdminPage = () => {
   };
 
   if (loading) {
-    return <div className="min-h-screen bg-background flex items-center justify-center text-foreground/50">Loading...</div>;
+    return <LoadingScreen label="Loading" />;
   }
 
   if (!session) {
