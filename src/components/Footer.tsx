@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useWorkingHours } from "@/hooks/useWorkingHours";
+import Logo from "./Logo";
 
 const Footer = () => {
   const { data: workingHours } = useWorkingHours();
@@ -9,11 +10,7 @@ const Footer = () => {
       <div className="max-w-6xl mx-auto px-6 sm:px-8">
         {/* Logo */}
         <div className="flex justify-center mb-14">
-          <img
-            src="/images/zora-bila-logo.svg"
-            alt="Zora Bila"
-            className="h-14 sm:h-16 opacity-40"
-          />
+          <Logo variant="wide" imgClassName="h-14 sm:h-16 opacity-40 hover:opacity-70 transition-opacity duration-500" />
         </div>
 
         {/* Info grid */}
