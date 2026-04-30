@@ -99,7 +99,7 @@ const HeroSlider = () => {
 
             {slide.showLogo && (
               <motion.img
-                src="/images/watermark-white.png"
+                src="/images/zora-bila-logo.svg"
                 alt="Zora Bila"
                 className="w-44 sm:w-60 md:w-72"
                 initial={{ opacity: 0, y: 24 }}
