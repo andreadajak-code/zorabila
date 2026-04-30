@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import Logo from "@/components/Logo";
 
 interface Props {
   onLogin: () => void;
@@ -27,7 +28,10 @@ const AdminLogin = ({ onLogin }: Props) => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4">
+    <div className="min-h-screen bg-background flex flex-col items-center justify-center px-4 gap-8">
+      <div className="logo-breathe">
+        <Logo variant="icon" shine="loop" imgClassName="w-20 h-20 sm:w-24 sm:h-24" />
+      </div>
       <div className="w-full max-w-sm border border-border/40 bg-card p-8">
         <h1 className="text-xl uppercase tracking-widest-xl font-light text-foreground text-center mb-8">
           Admin Login
