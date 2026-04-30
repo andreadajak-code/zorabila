@@ -10,7 +10,7 @@ const Footer = () => {
       <div className="max-w-6xl mx-auto px-6 sm:px-8">
         {/* Logo */}
         <div className="flex justify-center mb-14">
-          <Logo variant="wide" imgClassName="h-14 sm:h-16 opacity-40 hover:opacity-70 transition-opacity duration-500" />
+          <Logo variant="wide" imgClassName="h-24 sm:h-32 md:h-36 opacity-40 hover:opacity-70 transition-opacity duration-500" />
         </div>
 
         {/* Info grid */}
