@@ -14,7 +14,7 @@ const slides = [
     description: "From the delicious food to our wonderful wine selection, Zora Bila offers the full Dalmatian experience.",
   },
   {
-    bg: "/images/hero-slide-1.png",
+    bg: "/images/menu-hero.png",
     subtitle: "the most delicious flavor combos",
     title: ["Modern", "Meets", "Tradition"],
     description: "Experimentation in the kitchen and focus on tradition are among our main driving forces in cooking.",
