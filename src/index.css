@@ -179,3 +179,65 @@
   0% { transform: scaleX(0); }
   100% { transform: scaleX(1); }
 }
+
+/* === Logo gold shine sweep === */
+/* Uses the logo SVG as a mask so a gold gradient sweeps only across the logo shape. */
+.logo-shine {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+.logo-shine > img {
+  display: block;
+}
+.logo-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    hsl(var(--gold) / 0.0) 42%,
+    hsl(var(--gold) / 0.85) 50%,
+    hsl(var(--gold) / 0.0) 58%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  background-position: 150% 0;
+  -webkit-mask-image: var(--logo-mask);
+  mask-image: var(--logo-mask);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-cinematic);
+}
+
+/* Hover-triggered sweep */
+.logo-shine.logo-shine-hover:hover::after {
+  opacity: 1;
+  animation: logo-shine-sweep 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Continuous looping sweep (used on the loading screen) */
+.logo-shine.logo-shine-loop::after {
+  opacity: 1;
+  animation: logo-shine-sweep 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes logo-shine-sweep {
+  0%   { background-position: 150% 0; }
+  100% { background-position: -150% 0; }
+}
+
+/* Gentle breathing on the loading icon */
+@keyframes logo-breathe {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.03); }
+}
+.logo-breathe { animation: logo-breathe 3.2s ease-in-out infinite; }
