@@ -10,7 +10,7 @@ const Footer = () => {
         {/* Logo */}
         <div className="flex justify-center mb-14">
           <img
-            src="/images/watermark-white.png"
+            src="/images/zora-bila-logo.svg"
             alt="Zora Bila"
             className="h-14 sm:h-16 opacity-40"
           />

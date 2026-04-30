@@ -32,8 +32,8 @@ const Navbar = () => {
     >
       <nav className="flex items-center justify-between md:justify-center h-[60px] md:h-[72px] px-6 md:px-8">
         {/* Mobile logo */}
-        <Link to="/" className="md:hidden text-gold font-cursive text-lg">
-          Zora Bila
+        <Link to="/" className="md:hidden flex items-center">
+          <img src="/images/zora-bila-mobile-logo.svg" alt="Zora Bila" className="h-8" />
         </Link>
 
         {/* Desktop nav */}
