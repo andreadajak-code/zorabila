@@ -28,24 +28,30 @@ interface MenuItem {
   price: string;
   descCro: string;
   descEng: string;
+  vegetarian?: boolean;
 }
 
 const starters: MenuItem[] = [
-  { name: "PINSA ROMANA", nameEng: "PINSA ROMANA", price: "14,50 €", descCro: "mozzarela burrata, rikula, maslinovo ulje", descEng: "mozzarella burrata, arugula, olive oil" },
+  { name: "PINSA ROMANA", nameEng: "PINSA ROMANA", price: "14,50 €", descCro: "mozzarela burrata, rikula, maslinovo ulje, sušene rajčice", descEng: "mozzarella burrata, arugula, olive oil, sun-dried tomatoes" },
   { name: "VITELLO TONATO", nameEng: "VITELLO TONATO", price: "21,00 €", descCro: "teletina, tuna, čips od krumpira, kapari, ukiseljena cikla", descEng: "veal, tuna, potato chips, capers, pickled beetroot" },
   { name: "DIMLJENI BEEF TARTAR", nameEng: "SMOKED BEEF TARTARE", price: "24,00 €", descCro: "svježi ručno rezani biftek, selekcija začina, maslac", descEng: "fresh hand-cut beef fillet, spice selection, butter" },
   { name: "CIKLA & PASTRVA", nameEng: "BEET & TROUT", price: "21,00 €", descCro: "cikla punjena dimljenom pastrvom, kavijar od pastrve, gel od kruške, lješnjak", descEng: "beetroot stuffed with smoked trout, trout caviar, pear gel, hazelnut" },
   { name: "TUNA SASHIMI", nameEng: "TUNA SASHIMI", price: "24,00 €", descCro: "jabuka, đumbir, crumble, leche de tigre", descEng: "apple, ginger, crumble, leche de tigre" },
   { name: "CEVICHE", nameEng: "CEVICHE", price: "23,00 €", descCro: "bijela marinirana riba, korijander, limeta, papar, maraština, limunska trava", descEng: "white marinated fish, coriander, lime, pepper, maraština wine, lemongrass" },
+  { name: "SOUS VIDE JAJE", nameEng: "SOUS-VIDE EGG", price: "19,00 €", descCro: "bundeva, vege garum, crumble od badema, sjemenke buče, kadulja, rustikalni prah od bučinih sjemenki i dehidriranog masla", descEng: "pumpkin, vege garum, almond crumble, pumpkin seeds, sage, rustic powder of pumpkin seeds and dehydrated butter" },
+  { name: "JESENSKA TERINA OD KORJENASTOG POVRĆA", nameEng: "AUTUMN ROOT VEGETABLE TERRINE", price: "19,00 €", descCro: "zobene pahuljice, pasta od suncokretovih sjemenki, vegan jogurt", descEng: "oat flakes, sunflower seed paste, vegan yogurt", vegetarian: true },
 ];
 
 const warmDishes: MenuItem[] = [
   { name: "RUSTIKALNI RIŽOTO SA ŠKAMPIMA", nameEng: "RUSTIC RISOTTO WITH LANGOUSTINES", price: "28,00 €", descCro: "", descEng: "" },
   { name: "DOMAĆI RAVIOLI SA BIJELOM RIBOM", nameEng: "HOMEMADE RAVIOLI WITH WHITE FISH", price: "31,00 €", descCro: "punjeni bijelom ribom, umak od jastoga, pjena od mora", descEng: "filled with white fish, lobster sauce, sea foam" },
   { name: "PASTA FRUTTI DI MARE", nameEng: "PASTA FRUTTI DI MARE", price: "25,00 €", descCro: "domaća tjestenina, školjke, škampi, kozice", descEng: "homemade pasta, clams, langoustines, shrimp" },
-  { name: "ŠKAMP & GLJIVA", nameEng: "LANGOUSTINE & MUSHROOM", price: "31,00 €", descCro: "korjen peršina, tartufi, limeta, lješnjak, crni češnjak", descEng: "parsley root, truffle, lime, hazelnut, black garlic" },
-  { name: "GNUDI", nameEng: "GNUDI", price: "31,00 €", descCro: "okruglice skute i ricotte, krema od parmezana, svježi tartuf", descEng: "ricotta and curd dumplings, parmesan cream, fresh truffle" },
+  { name: "ŠKAMP & GLJIVA", nameEng: "LANGOUSTINE & MUSHROOM", price: "31,00 €", descCro: "korjen peršina, tartufi, limeta, lješnjak, crni češnjak, pjena fermentiranih gljiva", descEng: "parsley root, truffle, lime, hazelnut, black garlic, fermented mushroom foam" },
+  { name: "GNUDI", nameEng: "GNUDI", price: "31,00 €", descCro: "okruglice od skute i ricotte, umak od šumskih gljiva, pjena od fermentiranog poriluka, tartufi", descEng: "ricotta and curd dumplings, forest mushroom sauce, fermented leek foam, truffle" },
   { name: "PACCERI SA BIFTEKOM", nameEng: "PACCHERI WITH BEEFSTEAK", price: "26,00 €", descCro: "rezanci bifteka, chilli, umak", descEng: "beef fillet strips, chilli, sauce" },
+  { name: "SKRADINSKI RIŽOT", nameEng: "SKRADIN RISOTTO", price: "26,00 €", descCro: "dugo kuhani teleći rižot pripreman po izvornoj recepturi staroj preko stotinu godina", descEng: "slow-cooked veal risotto prepared following a traditional recipe over a hundred years old" },
+  { name: "DOMAĆI RAVIOLI SA PIVCEM", nameEng: "HOMEMADE RAVIOLI WITH ROOSTER", price: "31,00 €", descCro: "ragu od pivca, ravioli punjeni mesom pečenog pivca", descEng: "rooster ragout, ravioli stuffed with roasted rooster meat" },
+  { name: "FAGOTINI OD DAIKONA", nameEng: "DAIKON FAGOTTINI", price: "19,00 €", descCro: "lažni fagotini, daikon punjen karameliziranom mrkvom, vege garum", descEng: "“false” fagottini, daikon filled with caramelised carrot, vegan garum", vegetarian: true },
 ];
 
 const mainCourse: MenuItem[] = [
@@ -53,7 +59,9 @@ const mainCourse: MenuItem[] = [
   { name: "SIPA", nameEng: "CUTTLEFISH", price: "26,00 €", descCro: "grilana sipa punjena raguom od sipe, krema od blitve", descEng: "grilled cuttlefish stuffed with cuttlefish ragout, chard cream" },
   { name: "BRUDET ZA DVIJE OSOBE", nameEng: "BRODETTO (FISH STEW) FOR TWO", price: "85,00 €", descCro: "bijela riba, škampi, školjke, kozice, palenta", descEng: "white fish, langoustines, clams, shrimp, polenta" },
   { name: "BIFTEK", nameEng: "BEEFSTEAK", price: "38,00 €", descCro: "demi-glace umak, kombu alga, cvjetača, brokula", descEng: "demi-glace sauce, kombu seaweed, cauliflower, broccoli" },
-  { name: "JANJEĆI TART", nameEng: "LAMB TART", price: "31,00 €", descCro: "sporo pečena janjetina, krema od krumpira, jus, tartuf", descEng: "slow-roasted lamb, potato cream, jus, truffle" },
+  { name: "JANJEĆI TART", nameEng: "LAMB TART", price: "31,00 €", descCro: "sporo pečena janjetina, krema od krumpira, jus, tartuf, ukiseljena koraba", descEng: "slow-roasted lamb, potato cream, jus, truffle, pickled kohlrabi" },
+  { name: "KROKETI OD JUNEĆEG REPA", nameEng: "OXTAIL CROQUETTES", price: "31,00 €", descCro: "krema od celera, umak od repa, ljutika", descEng: "celeriac cream, oxtail sauce, shallot" },
+  { name: "STEAK CVJETAČE", nameEng: "CAULIFLOWER STEAK", price: "23,00 €", descCro: "garum od gljiva, šipak, goji bobice", descEng: "mushroom garum, pomegranate, goji berries", vegetarian: true },
 ];
 
 interface WineItem {
@@ -184,6 +192,13 @@ const MenuSection = ({ title, items }: { title: string; items: MenuItem[] }) => 
             <div>
               <h4 className="text-xs sm:text-sm uppercase tracking-widest-xl font-medium text-foreground">
                 {item.name} // {item.nameEng}
+                {item.vegetarian && (
+                  <span
+                    className="ml-2 inline-block w-2 h-2 rounded-full bg-green-500 align-middle"
+                    title="Vegetarian / Vegetarijansko"
+                    aria-label="Vegetarian"
+                  />
+                )}
               </h4>
             </div>
             <span className="text-gold font-light text-sm sm:text-base ml-4 whitespace-nowrap">
