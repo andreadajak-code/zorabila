@@ -174,7 +174,7 @@ const ReservationsPage = () => {
                     </select>
                   </div>
                   <button
-                    onClick={() => date ? setStep(2) : toast.error("Please select a date.")}
+                    onClick={handleNextFromStep1}
                     className="text-gold text-sm uppercase tracking-widest-xl font-light hover:underline"
                   >
                     Next →
