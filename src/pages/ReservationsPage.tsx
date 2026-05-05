@@ -17,9 +17,34 @@ const ReservationsPage = () => {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
+  const checkBlocked = async (d: string) => {
+    const { data } = await supabase
+      .from("schedule_exceptions")
+      .select("id,start_time,end_time")
+      .eq("exception_date", d);
+    return (data || []).some((e) => !e.start_time && !e.end_time);
+  };
+
+  const handleNextFromStep1 = async () => {
+    if (!date) {
+      toast.error("Please select a date.");
+      return;
+    }
+    if (await checkBlocked(date)) {
+      toast.error("This date is unavailable. Please choose another.");
+      return;
+    }
+    setStep(2);
+  };
+
   const handleSubmit = async () => {
     if (!name || !email || !date || !selectedTime) {
       toast.error("Please fill in all required fields.");
+      return;
+    }
+    if (await checkBlocked(date)) {
+      toast.error("This date is unavailable. Please choose another.");
+      setStep(1);
       return;
     }
     setSubmitting(true);
