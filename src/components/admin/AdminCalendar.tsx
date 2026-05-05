@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Calendar } from "@/components/ui/calendar";
-import { X, Clock, Users, Plus } from "lucide-react";
+import { X, Clock, Users, Plus, Ban, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { toast } from "sonner";
@@ -21,6 +21,15 @@ const AdminCalendar = () => {
         .from("reservations")
         .select("*")
         .order("time", { ascending: true });
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const { data: exceptions = [] } = useQuery({
+    queryKey: ["schedule_exceptions"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("schedule_exceptions").select("*");
       if (error) throw error;
       return data;
     },
@@ -50,6 +59,35 @@ const AdminCalendar = () => {
     onError: () => toast.error("Failed to create reservation."),
   });
 
+  const blockDate = useMutation({
+    mutationFn: async (dateStr: string) => {
+      const { error } = await supabase.from("schedule_exceptions").insert({
+        exception_date: dateStr,
+        start_time: null,
+        end_time: null,
+        note: "Blocked",
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["schedule_exceptions"] });
+      toast.success("Date blocked. No reservations allowed.");
+    },
+    onError: () => toast.error("Failed to block date."),
+  });
+
+  const unblockDate = useMutation({
+    mutationFn: async (ids: string[]) => {
+      const { error } = await supabase.from("schedule_exceptions").delete().in("id", ids);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["schedule_exceptions"] });
+      toast.success("Date unblocked.");
+    },
+    onError: () => toast.error("Failed to unblock date."),
+  });
+
   const bookingsByDate = useMemo(() => {
     const map: Record<string, typeof bookings> = {};
     bookings
@@ -61,9 +99,24 @@ const AdminCalendar = () => {
     return map;
   }, [bookings]);
 
+  const blockedByDate = useMemo(() => {
+    const map: Record<string, string[]> = {};
+    exceptions
+      .filter((e) => !e.start_time && !e.end_time)
+      .forEach((e) => {
+        if (!map[e.exception_date]) map[e.exception_date] = [];
+        map[e.exception_date].push(e.id);
+      });
+    return map;
+  }, [exceptions]);
+
   const bookedDates = useMemo(() => {
     return Object.keys(bookingsByDate).map((d) => new Date(d + "T00:00:00"));
   }, [bookingsByDate]);
+
+  const blockedDates = useMemo(() => {
+    return Object.keys(blockedByDate).map((d) => new Date(d + "T00:00:00"));
+  }, [blockedByDate]);
 
   const handleDayClick = (day: Date | undefined) => {
     if (!day) return;
@@ -74,6 +127,8 @@ const AdminCalendar = () => {
 
   const selectedDateStr = selectedDate ? format(selectedDate, "yyyy-MM-dd") : "";
   const selectedBookings = selectedDateStr ? (bookingsByDate[selectedDateStr] || []) : [];
+  const selectedBlockedIds = selectedDateStr ? (blockedByDate[selectedDateStr] || []) : [];
+  const isBlocked = selectedBlockedIds.length > 0;
 
   const formatTime = (timeStr: string) => {
     const [h, m] = timeStr.split(":");
@@ -99,18 +154,27 @@ const AdminCalendar = () => {
           selected={selectedDate}
           onSelect={handleDayClick}
           className={cn("p-3 pointer-events-auto")}
-          modifiers={{ booked: bookedDates }}
-          modifiersClassNames={{ booked: "relative" }}
+          modifiers={{ booked: bookedDates, blocked: blockedDates }}
+          modifiersClassNames={{
+            booked: "relative",
+            blocked: "line-through text-destructive/70",
+          }}
           components={{
             DayContent: ({ date }) => {
               const dateStr = format(date, "yyyy-MM-dd");
               const count = bookingsByDate[dateStr]?.length || 0;
+              const blocked = !!blockedByDate[dateStr];
               return (
                 <div className="relative flex flex-col items-center">
                   <span>{date.getDate()}</span>
                   {count > 0 && (
                     <span className="absolute -bottom-1 text-[9px] font-bold text-primary leading-none">
                       {count}
+                    </span>
+                  )}
+                  {blocked && count === 0 && (
+                    <span className="absolute -bottom-1 text-[9px] font-bold text-destructive leading-none">
+                      ✕
                     </span>
                   )}
                 </div>
@@ -120,10 +184,14 @@ const AdminCalendar = () => {
         />
       </div>
 
-      <div className="flex items-center justify-center gap-4 mt-2 text-xs text-muted-foreground">
+      <div className="flex items-center justify-center gap-4 mt-2 text-xs text-muted-foreground flex-wrap">
         <span className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-primary" />
           Has reservations
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="text-destructive font-bold">✕</span>
+          Blocked
         </span>
       </div>
 
@@ -136,7 +204,9 @@ const AdminCalendar = () => {
                   {format(selectedDate, "EEEE, MMMM d, yyyy")}
                 </h3>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  {selectedBookings.length} reservation{selectedBookings.length !== 1 ? "s" : ""}
+                  {isBlocked
+                    ? "Blocked — no reservations accepted"
+                    : `${selectedBookings.length} reservation${selectedBookings.length !== 1 ? "s" : ""}`}
                 </p>
               </div>
               <button
@@ -148,7 +218,16 @@ const AdminCalendar = () => {
             </div>
 
             <div className="p-4 sm:p-5 overflow-y-auto space-y-4">
-              {selectedBookings.length === 0 && !showForm && (
+              {isBlocked && (
+                <div className="border border-destructive/40 bg-destructive/10 rounded-sm p-3 flex items-start gap-2">
+                  <Ban className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
+                  <div className="flex-1 text-xs text-foreground">
+                    This date is blocked. Guests cannot book reservations.
+                  </div>
+                </div>
+              )}
+
+              {selectedBookings.length === 0 && !showForm && !isBlocked && (
                 <p className="text-center text-muted-foreground text-sm py-4">
                   No reservations for this day.
                 </p>
@@ -224,13 +303,34 @@ const AdminCalendar = () => {
                   </div>
                 </div>
               ) : (
-                <button
-                  onClick={() => setShowForm(true)}
-                  className="w-full flex items-center justify-center gap-1.5 py-2 border border-dashed border-border rounded-sm text-xs text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                  Add Reservation
-                </button>
+                <div className="space-y-2">
+                  <button
+                    onClick={() => setShowForm(true)}
+                    className="w-full flex items-center justify-center gap-1.5 py-2 border border-dashed border-border rounded-sm text-xs text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add Reservation
+                  </button>
+                  {isBlocked ? (
+                    <button
+                      onClick={() => unblockDate.mutate(selectedBlockedIds)}
+                      disabled={unblockDate.isPending}
+                      className="w-full flex items-center justify-center gap-1.5 py-2 border border-dashed border-green-600/40 rounded-sm text-xs text-green-500 hover:bg-green-600/10 transition-colors disabled:opacity-50"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      {unblockDate.isPending ? "Unblocking..." : "Unblock this date"}
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => blockDate.mutate(selectedDateStr)}
+                      disabled={blockDate.isPending}
+                      className="w-full flex items-center justify-center gap-1.5 py-2 border border-dashed border-destructive/40 rounded-sm text-xs text-destructive hover:bg-destructive/10 transition-colors disabled:opacity-50"
+                    >
+                      <Ban className="w-3.5 h-3.5" />
+                      {blockDate.isPending ? "Blocking..." : "Block this date"}
+                    </button>
+                  )}
+                </div>
               )}
             </div>
           </div>
