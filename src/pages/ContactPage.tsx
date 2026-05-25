@@ -2,9 +2,25 @@ import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import DecorSvg from "@/components/DecorSvg";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useWorkingHours } from "@/hooks/useWorkingHours";
+
+const contactJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  name: "Zora Bila",
+  url: "https://zorabila.com/contact",
+  telephone: "+385 21 000 000",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Šetalište Petra Preradovića 2",
+    addressLocality: "Split",
+    addressCountry: "HR",
+  },
+  openingHours: ["Tu-Su 13:00-23:00"],
+};
 
 const ContactPage = () => {
   const [name, setName] = useState("");
@@ -48,7 +64,14 @@ const ContactPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Contact Zora Bila — Split, Croatia"
+        description="Visit Zora Bila in Split. Address, working hours, phone and contact form to reach our team for reservations or enquiries."
+        path="/contact"
+        jsonLd={contactJsonLd}
+      />
       <Navbar />
+      <h1 className="sr-only">Contact Zora Bila</h1>
 
       <div className="pt-[70px]" />
 
