@@ -54,9 +54,9 @@ const TestimonialsSection = () => {
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
             >
-              <h4 className="text-xl sm:text-2xl md:text-3xl font-extralight text-foreground mb-6 tracking-wide">
+              <h3 className="text-xl sm:text-2xl md:text-3xl font-extralight text-foreground mb-6 tracking-wide">
                 {t.title}
-              </h4>
+              </h3>
               <p className="text-foreground/45 font-light leading-[2] mb-8 text-sm">
                 {t.text}
               </p>
@@ -75,6 +75,8 @@ const TestimonialsSection = () => {
               <button
                 key={i}
                 onClick={() => setCurrent(i)}
+                aria-label={`Show testimonial ${i + 1}`}
+                aria-current={i === current}
                 className={`h-[2px] transition-all duration-700 ${
                   i === current ? "w-10 bg-gold" : "w-5 bg-foreground/15 hover:bg-foreground/30"
                 }`}

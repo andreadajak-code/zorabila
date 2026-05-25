@@ -33,13 +33,13 @@ const BadgesSection = () => {
         <div className="mt-12 sm:mt-16 flex items-center justify-center gap-10 opacity-40">
           <img
             src="/images/hamag.png"
-            alt="HAMAG"
+            alt="HAMAG-BICRO Agency logo"
             className="h-10 sm:h-12 object-contain"
             loading="lazy"
           />
           <img
             src="/images/eu-transparent.png"
-            alt="EU"
+            alt="European Union co-financing logo"
             className="h-10 sm:h-12 object-contain"
             loading="lazy"
           />
