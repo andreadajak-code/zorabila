@@ -110,21 +110,21 @@ const ContactPage = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Name"
-                className="w-full bg-transparent border-b border-border/50 text-foreground px-0 py-3 text-sm font-light focus:outline-none focus:border-gold transition-colors placeholder:text-foreground/30"
+                className="w-full bg-transparent border-b border-border/50 text-foreground px-0 py-3 text-sm font-light focus:outline-none focus:border-gold transition-colors placeholder:text-foreground/60"
               />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="E-mail"
-                className="w-full bg-transparent border-b border-border/50 text-foreground px-0 py-3 text-sm font-light focus:outline-none focus:border-gold transition-colors placeholder:text-foreground/30"
+                className="w-full bg-transparent border-b border-border/50 text-foreground px-0 py-3 text-sm font-light focus:outline-none focus:border-gold transition-colors placeholder:text-foreground/60"
               />
               <textarea
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Message"
                 rows={5}
-                className="w-full bg-transparent border-b border-border/50 text-foreground px-0 py-3 text-sm font-light focus:outline-none focus:border-gold transition-colors placeholder:text-foreground/30 resize-none"
+                className="w-full bg-transparent border-b border-border/50 text-foreground px-0 py-3 text-sm font-light focus:outline-none focus:border-gold transition-colors placeholder:text-foreground/60 resize-none"
               />
               <button
                 onClick={handleSubmit}
