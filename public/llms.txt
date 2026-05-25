@@ -1,0 +1,11 @@
+# Zora Bila
+
+> Modern Mediterranean fine dining restaurant in Split, Croatia by chefs Sandra and Dane. Seasonal tasting menus blending Dalmatian tradition with contemporary technique.
+
+## Pages
+
+- [Home](/): Welcome and introduction to Zora Bila.
+- [About](/about): The story of Sandra and Dane and the philosophy behind the restaurant.
+- [Menu](/menu): À la carte dishes, tasting menus, and wine list.
+- [Reservations](/reservations): Book a table online.
+- [Contact](/contact): Address, working hours, contact form, and map.
