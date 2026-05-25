@@ -7,7 +7,7 @@ import { toast } from "sonner";
 
 type ScheduleRule = { id: string; days: string[]; start_time: string; end_time: string };
 type ScheduleException = { id: string; exception_date: string; start_time: string | null; end_time: string | null; note: string | null };
-type Reservation = { date: string; time: string; status: string };
+
 
 const DAY_MAP = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
