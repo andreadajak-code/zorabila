@@ -51,16 +51,17 @@ const ReservationsPage = () => {
     })();
   }, []);
 
-  // Load reservations for selected date (to enforce max_per_slot)
+  // Load slot counts for selected date (aggregated, no PII)
+  const [slotCounts, setSlotCounts] = useState<Record<string, number>>({});
   useEffect(() => {
-    if (!date) return setReservations([]);
+    if (!date) return setSlotCounts({});
     (async () => {
-      const { data } = await supabase
-        .from("reservations")
-        .select("date,time,status")
-        .eq("date", date)
-        .neq("status", "cancelled");
-      setReservations((data as Reservation[]) || []);
+      const { data } = await supabase.rpc("get_slot_counts", { _date: date });
+      const map: Record<string, number> = {};
+      (data || []).forEach((row: { slot_time: string; slot_count: number }) => {
+        map[row.slot_time?.slice(0, 5)] = Number(row.slot_count);
+      });
+      setSlotCounts(map);
     })();
   }, [date]);
 
