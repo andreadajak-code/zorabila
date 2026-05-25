@@ -5,6 +5,7 @@ import DecorSvg from "@/components/DecorSvg";
 import ArtDecoPattern from "@/components/ArtDecoPattern";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const AboutPage = () => {
@@ -15,6 +16,11 @@ const AboutPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="About Sandra & Dane — Zora Bila Split"
+        description="The story behind Zora Bila: chefs Sandra and Dane, their Dalmatian roots, and the philosophy of modern Mediterranean cuisine on the Split waterfront."
+        path="/about"
+      />
       <Navbar />
       
 

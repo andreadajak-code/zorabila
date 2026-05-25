@@ -4,6 +4,22 @@ import PageHero from "@/components/PageHero";
 import ParallaxSection from "@/components/ParallaxSection";
 import DecorSvg from "@/components/DecorSvg";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
+
+const menuJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Menu",
+  name: "Zora Bila Menu",
+  url: "https://zorabila.com/menu",
+  hasMenuSection: [
+    { "@type": "MenuSection", name: "Tasting Menus" },
+    { "@type": "MenuSection", name: "Starters" },
+    { "@type": "MenuSection", name: "Warm Dishes" },
+    { "@type": "MenuSection", name: "Main Courses" },
+    { "@type": "MenuSection", name: "Desserts" },
+    { "@type": "MenuSection", name: "Wine List" },
+  ],
+};
 
 const tastingMenus = [
   {
@@ -219,6 +235,12 @@ const MenuSection = ({ title, items }: { title: string; items: MenuItem[] }) => 
 const MenuPage = () => {
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Our Menu — Zora Bila Split"
+        description="À la carte starters, warm dishes, mains, desserts, tasting menus and wine list at Zora Bila — modern Mediterranean cuisine in Split, Croatia."
+        path="/menu"
+        jsonLd={menuJsonLd}
+      />
       <Navbar />
       
 

@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
@@ -276,6 +277,11 @@ const ReservationsPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Book a Table — Zora Bila Reservations"
+        description="Reserve a table online at Zora Bila in Split. Pick a date, time and party size for our à la carte or seasonal tasting menus."
+        path="/reservations"
+      />
       <Navbar />
 
       <div className="pt-[70px]" />

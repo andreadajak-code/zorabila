@@ -149,6 +149,8 @@ const HeroSlider = () => {
           <button
             key={i}
             onClick={() => goTo(i)}
+            aria-label={`Go to slide ${i + 1}`}
+            aria-current={i === current}
             className="group relative h-[2px] transition-all duration-700"
             style={{ width: i === current ? 48 : 24 }}
           >
@@ -172,6 +174,7 @@ const HeroSlider = () => {
       {/* Side navigation arrows — refined */}
       <button
         onClick={() => goTo((current - 1 + slides.length) % slides.length)}
+        aria-label="Previous slide"
         className="absolute left-6 sm:left-10 top-1/2 -translate-y-1/2 z-10 text-foreground/20 hover:text-foreground/60 transition-colors duration-500"
       >
         <svg width="20" height="36" viewBox="0 0 20 36" fill="none" stroke="currentColor" strokeWidth="1">
@@ -180,6 +183,7 @@ const HeroSlider = () => {
       </button>
       <button
         onClick={() => goTo((current + 1) % slides.length)}
+        aria-label="Next slide"
         className="absolute right-6 sm:right-10 top-1/2 -translate-y-1/2 z-10 text-foreground/20 hover:text-foreground/60 transition-colors duration-500"
       >
         <svg width="20" height="36" viewBox="0 0 20 36" fill="none" stroke="currentColor" strokeWidth="1">
