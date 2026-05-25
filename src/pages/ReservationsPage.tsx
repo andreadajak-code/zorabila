@@ -7,7 +7,7 @@ import { toast } from "sonner";
 
 type ScheduleRule = { id: string; days: string[]; start_time: string; end_time: string };
 type ScheduleException = { id: string; exception_date: string; start_time: string | null; end_time: string | null; note: string | null };
-type Reservation = { date: string; time: string; status: string };
+
 
 const DAY_MAP = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -33,7 +33,7 @@ const ReservationsPage = () => {
   const [rules, setRules] = useState<ScheduleRule[]>([]);
   const [exceptions, setExceptions] = useState<ScheduleException[]>([]);
   const [settings, setSettings] = useState<Record<string, any>>({});
-  const [reservations, setReservations] = useState<Reservation[]>([]);
+  
 
   // Load schedule + settings
   useEffect(() => {
@@ -51,16 +51,17 @@ const ReservationsPage = () => {
     })();
   }, []);
 
-  // Load reservations for selected date (to enforce max_per_slot)
+  // Load slot counts for selected date (aggregated, no PII)
+  const [slotCounts, setSlotCounts] = useState<Record<string, number>>({});
   useEffect(() => {
-    if (!date) return setReservations([]);
+    if (!date) return setSlotCounts({});
     (async () => {
-      const { data } = await supabase
-        .from("reservations")
-        .select("date,time,status")
-        .eq("date", date)
-        .neq("status", "cancelled");
-      setReservations((data as Reservation[]) || []);
+      const { data } = await supabase.rpc("get_slot_counts", { _date: date });
+      const map: Record<string, number> = {};
+      (data || []).forEach((row: { slot_time: string; slot_count: number }) => {
+        map[row.slot_time?.slice(0, 5)] = Number(row.slot_count);
+      });
+      setSlotCounts(map);
     })();
   }, [date]);
 
@@ -165,7 +166,7 @@ const ReservationsPage = () => {
     if (date === today && parseHM(slot) < lateCutoffMinutes) return true;
     // Max per slot
     if (maxPerSlot > 0) {
-      const count = reservations.filter((r) => r.time?.slice(0, 5) === slot).length;
+      const count = slotCounts[slot] || 0;
       if (count >= maxPerSlot) return true;
     }
     return false;
