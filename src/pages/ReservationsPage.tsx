@@ -33,7 +33,7 @@ const ReservationsPage = () => {
   const [rules, setRules] = useState<ScheduleRule[]>([]);
   const [exceptions, setExceptions] = useState<ScheduleException[]>([]);
   const [settings, setSettings] = useState<Record<string, any>>({});
-  const [reservations, setReservations] = useState<Reservation[]>([]);
+  
 
   // Load schedule + settings
   useEffect(() => {
@@ -166,7 +166,7 @@ const ReservationsPage = () => {
     if (date === today && parseHM(slot) < lateCutoffMinutes) return true;
     // Max per slot
     if (maxPerSlot > 0) {
-      const count = reservations.filter((r) => r.time?.slice(0, 5) === slot).length;
+      const count = slotCounts[slot] || 0;
       if (count >= maxPerSlot) return true;
     }
     return false;
