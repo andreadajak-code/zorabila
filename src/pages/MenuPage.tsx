@@ -356,11 +356,12 @@ const MenuPage = () => {
           <DecorSvg />
         </div>
         <p className="text-foreground/60 font-light text-sm leading-relaxed">
-          Svakako pitajte svoje domaćine što imaju slatko u ponudi.
+          Slatko prepuštamo inspiraciji dana – pitajte nas što se danas skriva u ponudi.
         </p>
         <p className="text-foreground/60 font-light text-sm leading-relaxed mt-1">
-          Be sure to ask your hosts about the sweet treats they have available.
+          Let our daily inspiration surprise you – ask about today's desserts.
         </p>
+
       </section>
 
       {/* Parallax Image Break 2 */}
