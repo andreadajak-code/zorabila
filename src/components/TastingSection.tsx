@@ -1,20 +1,13 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import DecorSvg from "@/components/DecorSvg";
 
-const tastingMenus = [
-  {
-    image: "/images/5-courses.png",
-    price: "95 €",
-    descCro: "Fantastičan meni u 5 slijedova po izboru Chefa.",
-    descEng: "A fantastic 5-course menu selected by our Chef.",
-  },
-  {
-    image: "/images/experience-menu.png",
-    price: "145 €",
-    descCro: "Sezonski degustacijski meni u 9 slijedova. Ljetno gastro iskustvo koje se kuša – i proživljava.",
-    descEng: "Seasonal 9-Course Tasting Menu. A summer gastronomic experience to be tasted – and felt.",
-  },
-];
+const chefsMenu = {
+  image: "/images/5-courses.png",
+  price: "95 €",
+  descCro: "Fantastičan meni u 5 slijedova po izboru Chefa.",
+  descEng: "A fantastic 5-course menu selected by our Chef.",
+};
+
 
 const TastingSection = () => {
   const sectionRef = useScrollReveal(0.1);
