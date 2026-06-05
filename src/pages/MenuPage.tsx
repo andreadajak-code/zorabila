@@ -21,22 +21,15 @@ const menuJsonLd = {
   ],
 };
 
-const tastingMenus = [
-  {
-    image: "/images/5-courses.png",
-    badgeImage: null,
-    price: "95 €",
-    descCro: "Fantastičan meni u 5 slijedova po izboru Chefa.",
-    descEng: "A fantastic 5-course menu selected by our Chef.",
-  },
-  {
-    image: "/images/experience-menu.png",
-    badgeImage: null,
-    price: "145 €",
-    descCro: "Sezonski degustacijski meni u 9 slijedova. Ljetno gastro iskustvo koje se kuša – i proživljava.",
-    descEng: "Seasonal 9-Course Tasting Menu. A summer gastronomic experience to be tasted – and felt.",
-  },
-];
+const chefsMenu = {
+  image: "/images/5-courses.png",
+  title: "Chef's Choice by Sandra & Dane",
+  price: "95,00 €",
+  descCro: "Fantastičan meni u 5 slijedova po izboru Chefa.",
+  descEng: "A fantastic 5-course menu selected by our Chef.",
+  noteCro: "Meni je dostupan i u gluten-free i veganskoj varijanti.",
+  noteEng: "Menu is available in both gluten-free and vegan options.",
+};
 
 interface MenuItem {
   name: string;
@@ -48,36 +41,39 @@ interface MenuItem {
 }
 
 const starters: MenuItem[] = [
-  { name: "PINSA ROMANA", nameEng: "PINSA ROMANA", price: "14,50 €", descCro: "mozzarela burrata, rikula, maslinovo ulje, sušene rajčice", descEng: "mozzarella burrata, arugula, olive oil, sun-dried tomatoes" },
-  { name: "VITELLO TONATO", nameEng: "VITELLO TONATO", price: "21,00 €", descCro: "teletina, tuna, čips od krumpira, kapari, ukiseljena cikla", descEng: "veal, tuna, potato chips, capers, pickled beetroot" },
-  { name: "DIMLJENI BEEF TARTAR", nameEng: "SMOKED BEEF TARTARE", price: "24,00 €", descCro: "svježi ručno rezani biftek, selekcija začina, maslac", descEng: "fresh hand-cut beef fillet, spice selection, butter" },
-  { name: "CIKLA & PASTRVA", nameEng: "BEET & TROUT", price: "21,00 €", descCro: "cikla punjena dimljenom pastrvom, kavijar od pastrve, gel od kruške, lješnjak", descEng: "beetroot stuffed with smoked trout, trout caviar, pear gel, hazelnut" },
-  { name: "TUNA SASHIMI", nameEng: "TUNA SASHIMI", price: "24,00 €", descCro: "jabuka, đumbir, crumble, leche de tigre", descEng: "apple, ginger, crumble, leche de tigre" },
-  { name: "CEVICHE", nameEng: "CEVICHE", price: "23,00 €", descCro: "bijela marinirana riba, korijander, limeta, papar, maraština, limunska trava", descEng: "white marinated fish, coriander, lime, pepper, maraština wine, lemongrass" },
-  { name: "SOUS VIDE JAJE", nameEng: "SOUS-VIDE EGG", price: "19,00 €", descCro: "bundeva, vege garum, crumble od badema, sjemenke buče, kadulja, rustikalni prah od bučinih sjemenki i dehidriranog masla", descEng: "pumpkin, vege garum, almond crumble, pumpkin seeds, sage, rustic powder of pumpkin seeds and dehydrated butter" },
-  { name: "JESENSKA TERINA OD KORJENASTOG POVRĆA", nameEng: "AUTUMN ROOT VEGETABLE TERRINE", price: "19,00 €", descCro: "zobene pahuljice, pasta od suncokretovih sjemenki, vegan jogurt", descEng: "oat flakes, sunflower seed paste, vegan yogurt", vegetarian: true },
+  { name: "PINSA ROMANA", nameEng: "PINSA ROMANA", price: "18,00 €", descCro: "mozzarella, pršut, rikula, rajčica", descEng: "mozzarella, prosciutto, arugula, tomato" },
+  { name: "BEEF TARTAR", nameEng: "BEEF TARTARE", price: "25,00 €", descCro: "ručno rezani svježi biftek, začini, dimljeni maslac, katsuobushi", descEng: "hand-cut fresh beef tenderloin, spices, smoked butter, katsuobushi" },
+  { name: "VITELLO TONNATO", nameEng: "VITELLO TONNATO", price: "24,00 €", descCro: "teletina rezana na carpaccio, krema od tune, začini", descEng: "carpaccio-style sliced veal, tuna cream, spices" },
+  { name: "HOBOTNICA", nameEng: "OCTOPUS", price: "26,00 €", descCro: "pečena hobotnica, bob, krumpir, pangrattato", descEng: "baked octopus, fava beans, potatoes, pangrattato" },
+  { name: "CIKLA & PASTRVA", nameEng: "BEETROOT & TROUT", price: "23,00 €", descCro: "cikla, dimljena pastrva, kavijar od pastrve, gel od kruške, lješnjaci", descEng: "beetroot, smoked trout, trout caviar, pear gel, hazelnuts" },
+  { name: "JADRANSKI SKAGEN", nameEng: "ADRIATIC SKAGEN", price: "21,00 €", descCro: "brioš, kozice, butarga", descEng: "brioche, prawns, bottarga" },
+  { name: "TUNA TARTAR", nameEng: "TUNA TARTARE", price: "24,00 €", descCro: "gazpacho od rajčica, dashi majoneza, fermentirana lubenica", descEng: "tomato gazpacho, dashi mayonnaise, fermented watermelon" },
+  { name: "HLADNA BUZARA", nameEng: "COLD BUZARA", price: "28,00 €", descCro: "škampi, bijela juha od rajčica, fumat od školjki, granita od rajčica i verbene", descEng: "scampi, white tomato soup, shellfish fumet, tomato and verbena granita" },
+  { name: "CEVICHE", nameEng: "CEVICHE", price: "25,00 €", descCro: "bijela riba, leche de tigre od zelene jabuke, ajoblanco, kompresirani krastavac", descEng: "white fish, green apple leche de tigre, ajoblanco, compressed cucumber" },
+  { name: "CAPONATA", nameEng: "CAPONATA", price: "21,00 €", descCro: "balancane, masline, kapari, krema od pečene paprike", descEng: "eggplants, olives, capers, roasted pepper cream", vegetarian: true },
 ];
 
 const warmDishes: MenuItem[] = [
-  { name: "RUSTIKALNI RIŽOTO SA ŠKAMPIMA", nameEng: "RUSTIC RISOTTO WITH LANGOUSTINES", price: "28,00 €", descCro: "", descEng: "" },
-  { name: "DOMAĆI RAVIOLI SA BIJELOM RIBOM", nameEng: "HOMEMADE RAVIOLI WITH WHITE FISH", price: "31,00 €", descCro: "punjeni bijelom ribom, umak od jastoga, pjena od mora", descEng: "filled with white fish, lobster sauce, sea foam" },
-  { name: "PASTA FRUTTI DI MARE", nameEng: "PASTA FRUTTI DI MARE", price: "25,00 €", descCro: "domaća tjestenina, školjke, škampi, kozice", descEng: "homemade pasta, clams, langoustines, shrimp" },
-  { name: "ŠKAMP & GLJIVA", nameEng: "LANGOUSTINE & MUSHROOM", price: "31,00 €", descCro: "korjen peršina, tartufi, limeta, lješnjak, crni češnjak, pjena fermentiranih gljiva", descEng: "parsley root, truffle, lime, hazelnut, black garlic, fermented mushroom foam" },
-  { name: "GNUDI", nameEng: "GNUDI", price: "31,00 €", descCro: "okruglice od skute i ricotte, umak od šumskih gljiva, pjena od fermentiranog poriluka, tartufi", descEng: "ricotta and curd dumplings, forest mushroom sauce, fermented leek foam, truffle" },
-  { name: "PACCERI SA BIFTEKOM", nameEng: "PACCHERI WITH BEEFSTEAK", price: "26,00 €", descCro: "rezanci bifteka, chilli, umak", descEng: "beef fillet strips, chilli, sauce" },
-  { name: "SKRADINSKI RIŽOT", nameEng: "SKRADIN RISOTTO", price: "26,00 €", descCro: "dugo kuhani teleći rižot pripreman po izvornoj recepturi staroj preko stotinu godina", descEng: "slow-cooked veal risotto prepared following a traditional recipe over a hundred years old" },
-  { name: "DOMAĆI RAVIOLI SA PIVCEM", nameEng: "HOMEMADE RAVIOLI WITH ROOSTER", price: "31,00 €", descCro: "ragu od pivca, ravioli punjeni mesom pečenog pivca", descEng: "rooster ragout, ravioli stuffed with roasted rooster meat" },
-  { name: "FAGOTINI OD DAIKONA", nameEng: "DAIKON FAGOTTINI", price: "19,00 €", descCro: "lažni fagotini, daikon punjen karameliziranom mrkvom, vege garum", descEng: "“false” fagottini, daikon filled with caramelised carrot, vegan garum", vegetarian: true },
+  { name: "RAVIOLI OD BIJELE RIBE", nameEng: "WHITE FISH RAVIOLI", price: "32,00 €", descCro: "bisque od jastoga i škampa, hrskava salicornija, dimljeni poriluk, pjena od poriluka", descEng: "lobster and scampi bisque, crispy salicornia, smoked leek, leek foam" },
+  { name: "RUSTIKALNI RIŽOT SA ŠKAMPIMA", nameEng: "RUSTIC LANGOUSTINE RISOTTO", price: "29,00 €", descCro: "tartar od škampa", descEng: "langoustine tartare" },
+  { name: "PASTA PLODOVI MORA", nameEng: "SEAFOOD PASTA", price: "26,00 €", descCro: "škampi, kozice, školjke", descEng: "scampi, prawns, shellfish" },
+  { name: "SIPA", nameEng: "CUTTLEFISH", price: "26,00 €", descCro: "krema od blitve, velute od bijele ribe, crumble od kakaovca", descEng: "Swiss chard cream, white fish velouté, cocoa crumble" },
+  { name: "KROKETI OD ŠKAMPA", nameEng: "SCAMPI CROQUETTES", price: "28,00 €", descCro: "Mary Rose emulzija, limun", descEng: "Mary Rose emulsion, lemon" },
+  { name: "SKRADINSKI RIŽOT", nameEng: "SKRADIN RISOTTO", price: "26,00 €", descCro: "dugo kuhani teleći rižot pripreman po izvornoj recepturi staroj preko stotinu godina", descEng: "slow-cooked veal risotto prepared according to the original recipe over a century old" },
+  { name: "PACCHERI SA BIFTEKOM", nameEng: "PACCHERI WITH BEEFSTEAK", price: "26,00 €", descCro: "rezanci bifteka, umak, paprika, chilli", descEng: "beef strips, sauce, bell pepper, chilli" },
+  { name: "GNUDI", nameEng: "GNUDI", price: "31,00 €", descCro: "okruglice od skute i ricotte, krema od parmezana, svježi tartuf", descEng: "curd and ricotta dumplings, Parmesan cream, fresh truffle" },
+  { name: "PASTA SA SVJEŽIM TARTUFIMA", nameEng: "PASTA WITH FRESH TRUFFLES", price: "29,00 €", descCro: "", descEng: "" },
+  { name: "MANISTRA NA \"POME\"", nameEng: "\"MANISTRA NA POME\" (TOMATO PASTA)", price: "21,00 €", descCro: "tradicionalno ljetno dalmatinsko jelo, bogati umak od rajčica, bosiljak", descEng: "traditional summer Dalmatian dish, rich tomato sauce, basil", vegetarian: true },
+  { name: "DALMATINSKI VRT", nameEng: "DALMATIAN GARDEN", price: "24,00 €", descCro: "vege juha, grašak, menta, selekcija povrća", descEng: "veggie soup, peas, mint, selection of vegetables", vegetarian: true },
 ];
 
 const mainCourse: MenuItem[] = [
-  { name: "FILE BIJELE RIBE", nameEng: "WHITE FISH FILLET", price: "28,00 €", descCro: "pastrnjak, verzot, umak od maslaca i pjenušca", descEng: "parsnip, savoy cabbage, butter & sparkling wine sauce" },
-  { name: "SIPA", nameEng: "CUTTLEFISH", price: "26,00 €", descCro: "grilana sipa punjena raguom od sipe, krema od blitve", descEng: "grilled cuttlefish stuffed with cuttlefish ragout, chard cream" },
-  { name: "BRUDET ZA DVIJE OSOBE", nameEng: "BRODETTO (FISH STEW) FOR TWO", price: "85,00 €", descCro: "bijela riba, škampi, školjke, kozice, palenta", descEng: "white fish, langoustines, clams, shrimp, polenta" },
-  { name: "BIFTEK", nameEng: "BEEFSTEAK", price: "38,00 €", descCro: "demi-glace umak, kombu alga, cvjetača, brokula", descEng: "demi-glace sauce, kombu seaweed, cauliflower, broccoli" },
+  { name: "FILE BIJELE RIBE", nameEng: "WHITE FISH FILLET", price: "29,00 €", descCro: "beurre blanc od kukuruza, krema od pečenog celera, prženi kvasac, fermentirani koromač, heljda", descEng: "corn beurre blanc, roasted celeriac cream, fried yeast, fermented fennel, buckwheat" },
+  { name: "JASTOG NA BUZARU", nameEng: "LOBSTER BUZARA", price: "80,00 €", descCro: "domaća tjestenina, jastog cca 400g, umak", descEng: "homemade pasta, lobster approx. 400g, sauce" },
+  { name: "BRUDET ZA DVIJE OSOBE", nameEng: "BRUDET FOR TWO", price: "95,00 €", descCro: "svježa bijela riba, škampi, školjke, kozice, palenta", descEng: "fresh white fish, scampi, shellfish, prawns, polenta" },
+  { name: "BIFTEK", nameEng: "BEEFSTEAK", price: "39,00 €", descCro: "tortica od krumpira (potatoes pavé), beef jus, krema od pečene kapule, bone marrow", descEng: "potato pavé, beef jus, roasted onion cream, bone marrow" },
   { name: "JANJEĆI TART", nameEng: "LAMB TART", price: "31,00 €", descCro: "sporo pečena janjetina, krema od krumpira, jus, tartuf, ukiseljena koraba", descEng: "slow-roasted lamb, potato cream, jus, truffle, pickled kohlrabi" },
-  { name: "KROKETI OD JUNEĆEG REPA", nameEng: "OXTAIL CROQUETTES", price: "31,00 €", descCro: "krema od celera, umak od repa, ljutika", descEng: "celeriac cream, oxtail sauce, shallot" },
-  { name: "STEAK CVJETAČE", nameEng: "CAULIFLOWER STEAK", price: "23,00 €", descCro: "garum od gljiva, šipak, goji bobice", descEng: "mushroom garum, pomegranate, goji berries", vegetarian: true },
+  { name: "PUNJENA PAPRIKA", nameEng: "STUFFED PEPPER", price: "22,00 €", descCro: "heljda, crni grah, celer, bosiljak, umak od rajčica", descEng: "buckwheat, black beans, celery, basil, tomato sauce", vegetarian: true },
 ];
 
 interface WineItem {
