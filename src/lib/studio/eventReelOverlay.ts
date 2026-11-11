@@ -305,62 +305,71 @@ function drawTime(ctx: CanvasRenderingContext2D, layout: ReelLayout, s: S) {
   const label = layout.timeLabel.toUpperCase();
 
   if (layout.timeValue) {
-    const size = layout.timeValue.length > 5 ? 130 : 150;
-    setFont(ctx, 200, size, 0.02);
-    const w = measure(ctx, layout.timeValue, size, 0.02);
-    const baseline = BASE_Y - 10;
-    const labelSize = 28;
-    const top = baseline - size * 0.78 - (label ? labelSize * 2.4 : 0);
-    lowerShade(ctx, top - 40, s.p(0, 1.2));
+    // Editorial time card: stacked gold label | hairline divider | digits rising one by one
+    const size = 132;
+    const tv = layout.timeValue;
+    const lblTr = 0.32;
+    const lbl = label ? fit(ctx, label, 230, 26, 20, 2, 400, lblTr) : null;
+    setFont(ctx, 200, size, 0.04);
+    const chars = tv.split("");
+    const cw = chars.map((c) => measure(ctx, c, size, 0.04) + 0.04 * size);
+    const timeW = cw.reduce((a, b) => a + b, 0) - 0.04 * size;
+    const lblW = lbl ? Math.max(...lbl.lines.map((l) => { setFont(ctx, 400, lbl.size, lblTr); return measure(ctx, l, lbl.size, lblTr); })) : 0;
+    const divX = LEFT + (lbl ? lblW + 44 : 0);
+    const timeX = lbl ? divX + 44 : LEFT;
+    const contentW = timeX + timeW - LEFT;
 
-    if (label) {
-      const tr = 0.36;
-      const f = fit(ctx, label, MAX_W, labelSize, 26, 1, 400, tr);
-      setFont(ctx, 400, f.size, tr);
-      maskedLine(ctx, f.lines[0], LEFT, top + f.size, f.size, tr, s.p(0.3), `rgb(${GOLD_LIGHT})`);
-      const lw = measure(ctx, f.lines[0], f.size, tr);
+    const baseline = BASE_Y - 20;
+    const capTop = baseline - size * 0.74;
+    const y0 = capTop - 70, y1 = baseline + 60;
+    const pa = s.p(0, 1.1);
+    const panelW = (LEFT + contentW + 64) * pa;
+    ctx.fillStyle = `rgba(${DARK},${0.82 * Math.min(1, pa * 1.3)})`;
+    ctx.fillRect(0, y0, panelW, y1 - y0);
+    ctx.fillStyle = `rgba(${GOLD},${0.85 * pa})`;
+    ctx.fillRect(0, y0, panelW, 2);
+    ctx.fillRect(Math.max(0, panelW - 2), y0, 2, y1 - y0);
+
+    // corner ticks
+    const tp = s.p(0.9, 0.9);
+    ctx.strokeStyle = `rgba(${GOLD_LIGHT},${tp})`;
+    ctx.lineWidth = 1.4;
+    const rx = LEFT + contentW + 64 - 18;
+    partialPolyline(ctx, [[rx - 26, y1 - 16], [rx, y1 - 16], [rx, y1 - 42]], tp);
+
+    if (lbl) {
+      setFont(ctx, 400, lbl.size, lblTr);
+      const lh = lbl.size * 1.5;
+      const ly = capTop + (size * 0.74 - lh * lbl.lines.length) / 2;
+      lbl.lines.forEach((l, i) =>
+        maskedLine(ctx, l, LEFT, ly + lh * (i + 1) - lbl.size * 0.35, lbl.size, lblTr, s.p(0.35 + i * 0.1), `rgb(${GOLD_LIGHT})`),
+      );
+      // vertical divider drawing downward with a diamond at its center
+      const dp = s.p(0.45, 1.1);
       ctx.strokeStyle = `rgba(${GOLD},0.9)`;
       ctx.lineWidth = 1.4;
-      const ly = top + f.size * 0.62;
-      partialPolyline(ctx, [[LEFT + lw + 30, ly], [Math.min(LEFT + MAX_W, LEFT + lw + 260), ly]], s.p(0.5, 1.2));
+      partialPolyline(ctx, [[divX, capTop - 14], [divX, baseline + 14]], dp);
+      ctx.fillStyle = `rgba(${GOLD_LIGHT},${dp})`;
+      diamond(ctx, divX, (capTop + baseline) / 2, 5 * dp, true);
     }
 
-    // big time — horizontal wipe with a gold leading edge
-    setFont(ctx, 200, size, 0.02);
-    const wp = easeInOut(clamp((s.local - 0.55) / 1.1));
-    if (wp > 0) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(LEFT - 20, baseline - size, (w + 40) * wp, size * 1.2);
-      ctx.clip();
-      ctx.fillStyle = `rgb(${IVORY})`;
-      ctx.shadowColor = "rgba(0,0,0,0.5)";
-      ctx.shadowBlur = 60;
-      ctx.fillText(layout.timeValue, LEFT, baseline);
-      ctx.restore();
-      if (wp < 1) {
-        const ex = LEFT - 20 + (w + 40) * wp;
-        ctx.strokeStyle = `rgba(${GOLD_LIGHT},${Math.sin(wp * Math.PI)})`;
-        ctx.lineWidth = 2;
+    // digits rise individually through a mask
+    setFont(ctx, 200, size, 0);
+    let x = timeX;
+    chars.forEach((c, i) => {
+      const p = s.p(0.55 + i * 0.09, 1.0);
+      if (p > 0) {
+        ctx.save();
         ctx.beginPath();
-        ctx.moveTo(ex, baseline - size * 0.9);
-        ctx.lineTo(ex, baseline + size * 0.1);
-        ctx.stroke();
+        ctx.rect(x - 6, baseline - size, cw[i] + 12, size * 1.15);
+        ctx.clip();
+        ctx.fillStyle = `rgb(${/[0-9]/.test(c) ? IVORY : GOLD_LIGHT})`;
+        ctx.globalAlpha *= clamp(p * 1.4);
+        ctx.fillText(c, x, baseline + (1 - p) * size * 0.9);
+        ctx.restore();
       }
-    }
-    // nested deco arches beside the time, if room before the right-side UI rail
-    const ax = LEFT + w + 70;
-    if (ax + 70 < REEL_W - 170) {
-      ctx.lineWidth = 1.8;
-      for (let k = 0; k < 3; k++) {
-        ctx.strokeStyle = `rgba(${GOLD},${0.95 - k * 0.22})`;
-        arch(ctx, ax, baseline, 40 - k * 12, size * 0.85 - k * 25, s.p(0.8 + k * 0.1, 1.3));
-      }
-    }
-    // base rule
-    ctx.strokeStyle = `rgba(${GOLD},0.9)`;
-    ctx.lineWidth = 1.6;
-    partialPolyline(ctx, [[LEFT, baseline + 34], [LEFT + Math.min(MAX_W, w + 200), baseline + 34]], s.p(1.2, 1.2));
+      x += cw[i];
+    });
   } else if (label) {
     const { size, lines } = fit(ctx, label, MAX_W, 56, 34, 3, 200, 0.12);
     const lh = size * 1.18;
