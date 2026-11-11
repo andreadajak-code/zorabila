@@ -23,8 +23,8 @@ export interface ReelLayout {
 
 export type Segment = [number, number];
 export interface ReelTiming {
-  a: Segment; // headline
-  b: Segment; // details
+  a: Segment; // title + details
+  b: Segment; // unused (title + details share segment a)
   c: Segment; // start time
 }
 
@@ -51,17 +51,10 @@ export function buildLayout(description: string, time: string): ReelLayout {
   return { headline, details, timeLabel, timeValue };
 }
 
-export function defaultTiming(duration: number, layout: ReelLayout): ReelTiming {
+export function defaultTiming(duration: number, _layout?: ReelLayout): ReelTiming {
   const d = Math.max(duration, 3);
   const r = (x: number) => Math.round(x * 10) / 10;
-  if (layout.details.length === 0) {
-    return { a: [r(d * 0.05), r(d * 0.52)], b: [0, 0], c: [r(d * 0.56), r(d - 0.2)] };
-  }
-  return {
-    a: [r(d * 0.04), r(d * 0.34)],
-    b: [r(d * 0.37), r(d * 0.66)],
-    c: [r(d * 0.69), r(d - 0.2)],
-  };
+  return { a: [r(d * 0.05), r(d * 0.6)], b: [0, 0], c: [r(d * 0.64), r(d - 0.2)] };
 }
 
 /* ---------- easing + timing helpers ---------- */
@@ -234,7 +227,7 @@ function maskedLine(
  * Instagram Reels safe area: top ~12% (header), bottom ~28% (caption, username, nav),
  * right ~16% (like/comment/share rail). Everything is anchored left above BASE_Y. */
 const LEFT = 96;
-const MAX_W = 740;
+const MAX_W = 600;
 const BASE_Y = 1360;
 
 type S = NonNullable<ReturnType<typeof seg>>;
@@ -255,68 +248,50 @@ function lowerShade(ctx: CanvasRenderingContext2D, topY: number, a: number) {
   ctx.restore();
 }
 
-function drawHeadline(ctx: CanvasRenderingContext2D, text: string, s: S) {
-  ctx.save();
-  ctx.globalAlpha = s.exit;
-  ctx.translate((1 - s.exit) * -30, 0);
-  const tracking = 0.14;
-  const { size, lines } = fit(ctx, text.toUpperCase(), MAX_W, 96, 48, 3, 200, tracking);
-  const lh = size * 1.16;
-  const blockH = lh * lines.length;
-  const top = BASE_Y - blockH;
-
-  lowerShade(ctx, top - 200, s.p(0, 1.2));
-  lattice(ctx, 0, top - 268, LEFT + MAX_W + 48, 150, 96, s.p(0.3, 2), 0.45);
-  
-
-  // gold rule + small arch emblem above the title
-  const ruleY = top - 34;
-  ctx.strokeStyle = `rgba(${GOLD},0.95)`;
-  ctx.lineWidth = 1.6;
-  partialPolyline(ctx, [[LEFT + 70, ruleY], [LEFT + 400, ruleY]], s.p(0.3, 1.3));
-  ctx.strokeStyle = `rgba(${GOLD_LIGHT},0.95)`;
-  ctx.lineWidth = 2;
-  for (let k = 0; k < 3; k++) arch(ctx, LEFT + 26, ruleY + 14, 26 - k * 8, 60 - k * 16, s.p(0.15 + k * 0.08, 1.1));
-
-  setFont(ctx, 200, size, tracking);
-  lines.forEach((l, i) =>
-    maskedLine(ctx, l, LEFT, top + lh * (i + 1) - size * 0.18, size, tracking, s.p(0.35 + i * 0.12), `rgb(${IVORY})`),
-  );
-  ctx.restore();
-}
-
-function drawDetails(ctx: CanvasRenderingContext2D, items: string[], s: S) {
+/** Title (first line) + details share one lower-third panel and one animation. */
+function drawInfo(ctx: CanvasRenderingContext2D, title: string | null, items: string[], s: S) {
   ctx.save();
   ctx.globalAlpha = s.exit;
   ctx.translate((1 - s.exit) * -30, 0);
   const n = items.length;
+  const textX = LEFT + 44;
+  const maxW = MAX_W - 44;
   const tracking = 0.05;
-  const base = n <= 2 ? 58 : n <= 4 ? 50 : 42;
-  const textX = LEFT + 56;
-  const blocks = items.map((it) => fit(ctx, it, MAX_W - 56, base, 32, 2, 300, tracking));
-  const gap = 40;
-  const heights = blocks.map((b) => b.lines.length * b.size * 1.2);
-  const innerH = heights.reduce((a, b) => a + b, 0) + gap * (n - 1);
+  const base = n <= 2 ? 40 : n <= 4 ? 36 : 32;
+  const blocks = items.map((it) => fit(ctx, it, maxW, base, 26, 2, 300, tracking));
+  const gap = 26;
+  const heights = blocks.map((b) => b.lines.length * b.size * 1.22);
+  const titleTr = 0.24;
+  const t = title ? fit(ctx, title.toUpperCase(), maxW, 30, 22, 2, 400, titleTr) : null;
+  const titleH = t ? t.lines.length * t.size * 1.3 + (n ? 30 : 0) : 0;
+  const innerH = titleH + heights.reduce((a, b) => a + b, 0) + gap * Math.max(0, n - 1);
   const top = BASE_Y - innerH;
 
-  lowerShade(ctx, top - 150, s.p(0, 1.2));
+  lowerShade(ctx, top - 90, s.p(0, 1.2));
+  lattice(ctx, textX - 10, top - 118, maxW, 58, 52, s.p(0.3, 1.6), 0.45);
 
-  // vertical gold spine drawing downward, with stepped deco caps
   const sp = s.p(0, 1.4);
   ctx.strokeStyle = `rgba(${GOLD},0.95)`;
-  ctx.lineWidth = 1.6;
-  partialPolyline(ctx, [[LEFT + 18, top - 70], [LEFT, top - 52], [LEFT, BASE_Y + 14], [LEFT + 18, BASE_Y + 32]], sp);
-  // lattice strip above the list
-  lattice(ctx, textX - 10, top - 150, MAX_W - 40, 92, 72, s.p(0.3, 1.6), 0.5);
+  ctx.lineWidth = 1.4;
+  partialPolyline(ctx, [[LEFT + 14, top - 40], [LEFT, top - 26], [LEFT, BASE_Y + 10], [LEFT + 14, BASE_Y + 24]], sp);
 
   let y = top;
+  let idx = 0;
+  if (t) {
+    setFont(ctx, 400, t.size, titleTr);
+    t.lines.forEach((l, j) =>
+      maskedLine(ctx, l, textX, y + t.size * (j + 1) * 1.3 - t.size * 0.3, t.size, titleTr, s.p(0.35 + j * 0.1), `rgb(${GOLD_LIGHT})`),
+    );
+    y += titleH;
+    idx = 1;
+  }
   blocks.forEach((b, i) => {
-    const p = s.p(0.4 + i * 0.2);
+    const p = s.p(0.4 + (i + idx) * 0.18);
     ctx.fillStyle = `rgba(${GOLD_LIGHT},${p})`;
-    diamond(ctx, LEFT + 28, y + b.size * 0.62, 7 * p, true);
+    diamond(ctx, LEFT + 22, y + b.size * 0.62, 5 * p, true);
     setFont(ctx, 300, b.size, tracking);
     b.lines.forEach((l, j) =>
-      maskedLine(ctx, l, textX, y + b.size * (j + 1) * 1.2 - b.size * 0.25, b.size, tracking, p, `rgb(${IVORY})`),
+      maskedLine(ctx, l, textX, y + b.size * (j + 1) * 1.22 - b.size * 0.25, b.size, tracking, p, `rgb(${IVORY})`),
     );
     y += heights[i] + gap;
   });
@@ -330,11 +305,11 @@ function drawTime(ctx: CanvasRenderingContext2D, layout: ReelLayout, s: S) {
   const label = layout.timeLabel.toUpperCase();
 
   if (layout.timeValue) {
-    const size = layout.timeValue.length > 5 ? 200 : 240;
+    const size = layout.timeValue.length > 5 ? 130 : 150;
     setFont(ctx, 200, size, 0.02);
     const w = measure(ctx, layout.timeValue, size, 0.02);
     const baseline = BASE_Y - 10;
-    const labelSize = 40;
+    const labelSize = 28;
     const top = baseline - size * 0.78 - (label ? labelSize * 2.4 : 0);
     lowerShade(ctx, top - 40, s.p(0, 1.2));
 
@@ -374,12 +349,12 @@ function drawTime(ctx: CanvasRenderingContext2D, layout: ReelLayout, s: S) {
       }
     }
     // nested deco arches beside the time, if room before the right-side UI rail
-    const ax = LEFT + w + 110;
+    const ax = LEFT + w + 70;
     if (ax + 70 < REEL_W - 170) {
       ctx.lineWidth = 1.8;
       for (let k = 0; k < 3; k++) {
         ctx.strokeStyle = `rgba(${GOLD},${0.95 - k * 0.22})`;
-        arch(ctx, ax, baseline, 64 - k * 20, size * 0.85 - k * 40, s.p(0.8 + k * 0.1, 1.3));
+        arch(ctx, ax, baseline, 40 - k * 12, size * 0.85 - k * 25, s.p(0.8 + k * 0.1, 1.3));
       }
     }
     // base rule
@@ -387,7 +362,7 @@ function drawTime(ctx: CanvasRenderingContext2D, layout: ReelLayout, s: S) {
     ctx.lineWidth = 1.6;
     partialPolyline(ctx, [[LEFT, baseline + 34], [LEFT + Math.min(MAX_W, w + 200), baseline + 34]], s.p(1.2, 1.2));
   } else if (label) {
-    const { size, lines } = fit(ctx, label, MAX_W, 88, 44, 3, 200, 0.12);
+    const { size, lines } = fit(ctx, label, MAX_W, 56, 34, 3, 200, 0.12);
     const lh = size * 1.18;
     const top = BASE_Y - lh * lines.length;
     lowerShade(ctx, top - 60, s.p(0, 1.2));
@@ -412,10 +387,8 @@ export function drawEventReelOverlay(
   ctx.textAlign = "left";
 
   const a = layout.headline ? seg(t, timing.a) : null;
-  const b = layout.details.length ? seg(t, timing.b) : null;
   const c = layout.timeValue || layout.timeLabel ? seg(t, timing.c) : null;
-  if (a) drawHeadline(ctx, layout.headline!, a);
-  if (b) drawDetails(ctx, layout.details, b);
+  if (a) drawInfo(ctx, layout.headline, layout.details, a);
   if (c) drawTime(ctx, layout, c);
   ctx.restore();
 }

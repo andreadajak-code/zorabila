@@ -152,8 +152,7 @@ const ReelCreator = ({ onBack }: { onBack: () => void }) => {
   const notVertical = dims && Math.abs(dims.w / dims.h - 9 / 16) > 0.03;
 
   const segRows: { key: keyof ReelTiming; label: string; show: boolean }[] = [
-    { key: "a", label: "Event title", show: !!layout.headline },
-    { key: "b", label: "Event details", show: hasDetails },
+    { key: "a", label: "Event details", show: !!layout.headline },
     { key: "c", label: "Start time", show: !!(layout.timeValue || layout.timeLabel) },
   ];
 
@@ -213,7 +212,7 @@ const ReelCreator = ({ onBack }: { onBack: () => void }) => {
             </div>
             <Textarea id="reel-desc" rows={5} value={description} onChange={(e) => setDescription(e.target.value)}
               placeholder={"Večeras u Zori Biloj!\n5 slijedova autorske kuhinje\n5 čaša vrhunskih vina"} />
-            <p className="text-xs text-muted-foreground">First line becomes the title. Each further line becomes its own detail. Emojis are left out of the graphics.</p>
+            <p className="text-xs text-muted-foreground">The first line is shown as a small title above the details. Each further line becomes its own detail. Emojis are left out of the graphics.</p>
           </div>
 
           {/* Time */}

@@ -17,10 +17,9 @@ describe("buildLayout", () => {
     expect(l.timeLabel).toBe("Od zalaska sunca");
   });
 
-  it("orders the three segments one after another inside the video", () => {
+  it("orders the info and time segments one after another inside the video", () => {
     const t = defaultTiming(20, buildLayout("a\nb", "19:30"));
-    expect(t.a[1]).toBeLessThan(t.b[0]);
-    expect(t.b[1]).toBeLessThan(t.c[0]);
+    expect(t.a[1]).toBeLessThan(t.c[0]);
     expect(t.c[1]).toBeLessThanOrEqual(20);
   });
 });
