@@ -3,10 +3,11 @@ import { supabase } from "@/integrations/supabase/client";
 import AdminBookings from "@/components/admin/AdminBookings";
 import AdminSettings from "@/components/admin/AdminSettings";
 import AdminCalendar from "@/components/admin/AdminCalendar";
+import AdminStudio from "@/components/admin/studio/AdminStudio";
 import AdminLogin from "@/components/admin/AdminLogin";
 import AddToHomeScreenPrompt from "@/components/admin/AddToHomeScreenPrompt";
 import LoadingScreen from "@/components/LoadingScreen";
-import { Calendar, CalendarDays, Settings, LogOut } from "lucide-react";
+import { Calendar, CalendarDays, Settings, LogOut, Clapperboard } from "lucide-react";
 import { useRealtimeNotifications } from "@/hooks/useRealtimeNotifications";
 import { usePushSubscription } from "@/hooks/usePushSubscription";
 import type { Session } from "@supabase/supabase-js";
@@ -22,7 +23,7 @@ const isStandalone = () => {
 };
 
 const AdminPage = () => {
-  const [activeTab, setActiveTab] = useState<"bookings" | "calendar" | "settings">("bookings");
+  const [activeTab, setActiveTab] = useState<"bookings" | "calendar" | "studio" | "settings">("bookings");
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   // Hold the splash longer when launched from the home screen icon so the shine animation is visible
@@ -90,7 +91,7 @@ const AdminPage = () => {
         <div className="max-w-5xl mx-auto">
           <div className="bg-card border border-border rounded-sm p-3 sm:p-6 md:p-8">
             {/* Tabs */}
-            <div className="flex items-center gap-1 border-b border-border pb-3 mb-5">
+            <div className="flex items-center gap-1 border-b border-border pb-3 mb-5 overflow-x-auto">
               <button
                 onClick={() => setActiveTab("bookings")}
                 className={`flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium tracking-wider transition-colors px-3 py-2 rounded-t-sm ${
@@ -114,6 +115,17 @@ const AdminPage = () => {
                 <span>Calendar</span>
               </button>
               <button
+                onClick={() => setActiveTab("studio")}
+                className={`flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium tracking-wider transition-colors px-3 py-2 rounded-t-sm ${
+                  activeTab === "studio"
+                    ? "text-primary bg-primary/10 border-b-2 border-primary"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Clapperboard className="w-4 h-4" />
+                <span>Studio</span>
+              </button>
+              <button
                 onClick={() => setActiveTab("settings")}
                 className={`flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium tracking-wider transition-colors px-3 py-2 rounded-t-sm ${
                   activeTab === "settings"
@@ -128,6 +140,7 @@ const AdminPage = () => {
 
             {activeTab === "bookings" && <AdminBookings />}
             {activeTab === "calendar" && <AdminCalendar />}
+            {activeTab === "studio" && <AdminStudio />}
             {activeTab === "settings" && <AdminSettings />}
           </div>
         </div>

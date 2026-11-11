@@ -1,0 +1,4 @@
+- [x] Studio: Event Announcement Reel (export fix + verify)
+- [x] Reel overlays as lower thirds, clear of Instagram UI
+- [x] Remove logo from reel overlays
+- [x] Dark panel behind reel graphics
