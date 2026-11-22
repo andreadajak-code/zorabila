@@ -1,0 +1,2 @@
+- Studio templates draw only through `src/lib/studio/brandKit.ts` and one `draw()` per template shared by preview, gallery thumb and export — keeps output on-brand and preview identical to the file.
+- Brand package assets (patterns, icons, overlays, photos) live in `public/brand/` as same-origin files so canvas export isn't blocked by cross-origin images.
