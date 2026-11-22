@@ -24,6 +24,9 @@ A **Studio** tab in the dashboard with a gallery of ready-made post types. Each 
 
 **Highlight covers** — one brass icon in a thin ring, chosen from the 16 icons.
 
+### Previews in the gallery
+Each post-type card in the Studio shows a live preview of what that type looks like: still posts show the finished design with sample text and a brand photo, and reels play their animation in a loop over a brand photo. They update automatically when a template is improved.
+
 ### Shared editor (same for every type)
 - Photo: upload, or pick from the brand photo library; drag to frame and zoom.
 - Text fields specific to the type. Text is only placed, never rewritten or invented.
@@ -38,7 +41,7 @@ A **Studio** tab in the dashboard with a gallery of ready-made post types. Each 
 
 ## Build order
 1. **Brand foundation** — add the brand fonts, colour steps, patterns, frames, dividers, icons and graded photos to the project; one shared drawing kit (plates, double hairlines, patterns, text with letter spacing, safe zones) that every post type uses.
-2. **Studio shell** — new gallery grouped Stories / Reels / Feed / Highlights, shared editor, live preview with interface and safe-zone toggles, PNG download, caption copy.
+2. **Studio shell** — new gallery grouped Stories / Reels / Feed / Highlights, where every card shows a real preview of that post type (drawn with the same engine, sample text and a brand photo; reels animate), shared editor, live preview with interface and safe-zone toggles, PNG download, caption copy.
 3. **Feed posts and stories** (types 1–3, 8–16, highlights).
 4. **Reels** — bring the current event reel onto the new kit, then food video, talking head with subtitles, reel cover.
 5. **Drafts** — saving, reopening, duplicating, photo storage.
