@@ -2,3 +2,6 @@
 - [x] Reel overlays as lower thirds, clear of Instagram UI
 - [x] Remove logo from reel overlays
 - [x] Dark panel behind reel graphics
+- [x] Social Studio full build on brand package v2 (stories, feed, reels, highlights, drafts)
+- [x] Live preview per post type in Studio gallery
+- [x] Studio mobile first
