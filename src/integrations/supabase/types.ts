@@ -152,6 +152,39 @@ export type Database = {
         }
         Relationships: []
       }
+      studio_drafts: {
+        Row: {
+          caption: string
+          created_at: string
+          fields: Json
+          id: string
+          template_id: string
+          thumbnail: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          caption?: string
+          created_at?: string
+          fields?: Json
+          id?: string
+          template_id: string
+          thumbnail?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          caption?: string
+          created_at?: string
+          fields?: Json
+          id?: string
+          template_id?: string
+          thumbnail?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string

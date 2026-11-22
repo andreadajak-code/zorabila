@@ -1,8 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { MessageCircle } from "lucide-react";
+import { useLocation } from "react-router-dom";
 
 const WhatsAppButton = () => {
+  const { pathname } = useLocation();
   const { data: phoneNumber } = useQuery({
     queryKey: ["reservation_settings", "whatsapp_phone"],
     queryFn: async () => {
@@ -18,6 +20,9 @@ const WhatsAppButton = () => {
 
   const phone = (phoneNumber || "+385992920919").replace(/[\s\-\(\)]/g, "");
   const url = `https://wa.me/${phone.replace("+", "")}`;
+
+  // Public pages only — it would cover the dashboard controls
+  if (pathname.startsWith("/admin")) return null;
 
   return (
     <a

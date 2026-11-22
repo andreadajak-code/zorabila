@@ -2,6 +2,7 @@ import {
   ALL_FORMATS, BlobSource, BufferTarget, Conversion, Input, Mp4OutputFormat, Output,
   QUALITY_VERY_HIGH, canEncodeAudio, canEncodeVideo,
 } from "mediabunny";
+import { ensureBrandFonts } from "./brandKit";
 import { REEL_H, REEL_W, drawCover, drawEventReelOverlay, ensureReelFonts, type ReelLayout, type ReelTiming } from "./eventReelOverlay";
 
 export interface RenderResult { blob: Blob; mime: string; codec: string }
@@ -18,10 +19,25 @@ export async function renderEventReel(opts: {
   onProgress?: (p: number) => void;
   onConversion?: (c: Conversion) => void;
 }): Promise<RenderResult> {
+  return renderVideoWithOverlay({
+    ...opts,
+    draw: (ctx, t) => drawEventReelOverlay(ctx, t, opts.duration, opts.layout, opts.timing),
+  });
+}
+
+/** Generic version: any Studio video template supplies its own per-frame overlay. */
+export async function renderVideoWithOverlay(opts: {
+  file: File;
+  duration: number;
+  draw: (ctx: CanvasRenderingContext2D, t: number) => void;
+  onProgress?: (p: number) => void;
+  onConversion?: (c: Conversion) => void;
+}): Promise<RenderResult> {
   if (typeof VideoEncoder === "undefined") {
     throw new Error("This browser can't render video. Please use the latest Chrome, Edge or Safari.");
   }
   await ensureReelFonts();
+  await ensureBrandFonts();
 
   const codec = (await canEncodeVideo("avc", { width: REEL_W, height: REEL_H })) ? "avc"
     : (await canEncodeVideo("vp9", { width: REEL_W, height: REEL_H })) ? "vp9" : null;
@@ -50,7 +66,7 @@ export async function renderEventReel(opts: {
         ctx.fillStyle = "#000";
         ctx.fillRect(0, 0, REEL_W, REEL_H);
         sample.drawWithFit(ctx, { fit: "cover" });
-        drawEventReelOverlay(ctx, sample.timestamp - t0, opts.duration, opts.layout, opts.timing);
+        opts.draw(ctx, sample.timestamp - t0);
         return canvas;
       },
     },
