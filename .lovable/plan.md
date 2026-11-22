@@ -24,6 +24,9 @@ A **Studio** tab in the dashboard with a gallery of ready-made post types. Each 
 
 **Highlight covers** — one brass icon in a thin ring, chosen from the 16 icons.
 
+### Mobile first
+The Studio is designed for the phone first, since posts are usually made and published from the phone. The gallery is one column of large preview cards. In the editor the preview sits at the top, the form below it, and a fixed bottom bar holds Preview / Download / Copy caption. Buttons are big enough for thumbs, there is no hover-only control, photos can be taken straight from the camera or picked from the gallery, and the finished file can be shared straight to Instagram with the phone's share sheet (where the phone allows it). On tablet and desktop the layout widens to preview on the right and form on the left.
+
 ### Previews in the gallery
 Each post-type card in the Studio shows a live preview of what that type looks like: still posts show the finished design with sample text and a brand photo, and reels play their animation in a loop over a brand photo. They update automatically when a template is improved.
 
@@ -45,7 +48,7 @@ Each post-type card in the Studio shows a live preview of what that type looks l
 3. **Feed posts and stories** (types 1–3, 8–16, highlights).
 4. **Reels** — bring the current event reel onto the new kit, then food video, talking head with subtitles, reel cover.
 5. **Drafts** — saving, reopening, duplicating, photo storage.
-6. **Check** — render every type, compare each against the package templates with the safe-zone overlays, export one real MP4 and PNGs, check on a phone-sized screen.
+6. **Check** — test everything on a phone-sized screen first, then tablet and desktop; render every type, compare each against the package templates with the safe-zone overlays, export one real MP4 and PNGs, check on a phone-sized screen.
 
 ## Not included
 - Posting straight to Instagram/Facebook (needs a Meta business app approval; can be a later step).
