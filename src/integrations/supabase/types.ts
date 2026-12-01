@@ -22,6 +22,7 @@ export type Database = {
           id: string
           p256dh: string
         }
+        ComputedFields: never
         Insert: {
           auth: string
           created_at?: string
@@ -43,19 +44,20 @@ export type Database = {
           id: string
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           id?: string
           key: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           id?: string
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -73,6 +75,7 @@ export type Database = {
           time: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date: string
@@ -110,6 +113,7 @@ export type Database = {
           note: string | null
           start_time: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_time?: string | null
@@ -136,6 +140,7 @@ export type Database = {
           id: string
           start_time: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           days: string[]
@@ -156,17 +161,18 @@ export type Database = {
         Row: {
           caption: string
           created_at: string
-          fields: Json
+          fields: NonNullable<Json>
           id: string
           template_id: string
           thumbnail: string | null
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string
           created_at?: string
-          fields?: Json
+          fields?: NonNullable<Json>
           id?: string
           template_id: string
           thumbnail?: string | null
@@ -176,7 +182,7 @@ export type Database = {
         Update: {
           caption?: string
           created_at?: string
-          fields?: Json
+          fields?: NonNullable<Json>
           id?: string
           template_id?: string
           thumbnail?: string | null
@@ -192,6 +198,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
